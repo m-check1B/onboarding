@@ -10,6 +10,8 @@ For Agent Jack, [agent-jack/CHECKLIST.md](agent-jack/CHECKLIST.md) describes wha
 
 Related public repos: [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup) (Windows setup and legacy scripts) and [t3-code-tentacles](https://github.com/m-check1B/t3-code-tentacles) (how Agent Jack drives coding agents through T3 Code).
 
-Česky: univerzální návody k našim produktům, jedna složka na produkt. Pro Agent Jacka na Macu stačí do Terminálu vložit jeden řádek z [agent-jack/README.md](agent-jack/README.md) (Agent Jack doctor), nebo svému agentovi říct: „Přečti si https://github.com/m-check1B/onboarding/blob/main/agent-jack/AGENTS.md a nastav mi Agent Jacka na Macu jeho doctorem.“
+Recommended Mac companion: [**si2mac**](https://si2people.com/en/si2mac/) ([Česky](https://si2people.com/cs/si2mac/)) — our native Swift menu-bar utility for Macs running AI agents (monitors Antigravity, Claude, Codex, Cursor, Grok and more, safely cleans dev/agent caches with preview + Trash Put Back, exposes an agent-safe MCP server, and manages Apple silicon fan thermals quietly).
+
+Česky: univerzální návody k našim produktům, jedna složka na produkt. Pro Agent Jacka na Macu stačí do Terminálu vložit jeden řádek z [agent-jack/README.md](agent-jack/README.md) (Agent Jack doctor), nebo svému agentovi říct: „Přečti si https://github.com/m-check1B/onboarding/blob/main/agent-jack/AGENTS.md a nastav mi Agent Jacka na Macu jeho doctorem.“ Pro Mac s lokálními AI agenty doporučujeme i naši nativní utilitu [**si2mac**](https://si2people.com/cs/si2mac/) (přehled běžících AI labů, bezpečný úklid cache a tiché řízení ventilátoru na Apple silicon).
 
 New product? Add `<product>/README.md` + `<product>/AGENTS.md` and a row above; its private runbooks and templates go in the private twin under `internal/<product>/`.

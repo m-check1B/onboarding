@@ -56,6 +56,7 @@ One signed-in local lab (e.g. Codex or Claude Code) is enough to start; the doct
 - **Never downgrades:** Running `doctor.sh` on a Mac with a newer Agent Jack app, newer T3 Code (Beta), newer Tentacles, or newer lab CLIs keeps them and reports `PASS`.
 - **Local labs & tools:** Local turns use a scoped per-turn local MCP allowlist for Jack tools and granted connectors; server-only admin/destructive tools stay on Server.
 - **Hardware:** Recommended Apple silicon (M3 or newer), 16 GB RAM, 512 GB disk. Less still works; the doctor shows `WARN AJ-HW-01` or `WARN AJ-SYS-02` (Intel).
+- **Recommended Mac companion (`si2mac`):** For Macs running Local labs, we recommend [**si2mac**](https://si2people.com/en/si2mac/) ([Česky](https://si2people.com/cs/si2mac/)) — our native Swift menu-bar utility for monitoring AI lab apps/CLIs, safely cleaning build/package/Docker caches (preview + Trash Put Back), exposing an agent-safe MCP server, and quiet Apple silicon fan control.
 - **macOS vs Windows:** This checklist is for macOS. Windows 11 has its own guide in [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup).
 
 ## 5. How this guide stays universal
