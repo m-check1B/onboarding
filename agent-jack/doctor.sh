@@ -9,7 +9,7 @@
 set -u
 umask 022
 
-DOCTOR_VERSION=2026.11.21.4       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
+DOCTOR_VERSION=2026.11.29.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
 JACK_HOST=agentjack.kraliki.com   # the one place the Agent Jack host is named (KRA-10094: moves before 25 Dec 2026)
 DOCTOR_BASE=https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack   # the doctor, the lock and the pins copy
 JACK_BUNDLE_ID=com.verduona.agentjack
@@ -89,8 +89,8 @@ AJ-JACK-06|The Agent Jack app could not be put in place; any copy you had is unc
 AJ-JACK-07|The new Agent Jack app could not be put in place and the previous copy could not be moved back; it is kept, hidden, where the line says.|Quit Agent Jack (⌘Q), then run the doctor again: it puts the previous copy back first.|Novou aplikaci Agent Jack nešlo umístit a předchozí kopii nešlo vrátit zpět; je uschovaná skrytě tam, kde uvádí řádek.|Ukončete Agent Jack (⌘Q) a spusťte doctor znovu: nejdřív vrátí předchozí kopii na místo.
 AJ-CHROME-01|Google Chrome is not installed; you only need it for the optional browser extensions.|If you want them, install Chrome from https://www.google.com/chrome yourself.|Google Chrome není nainstalovaný; potřebujete ho jen pro volitelná rozšíření prohlížeče.|Pokud je chcete, nainstalujte si Chrome sami z https://www.google.com/chrome.
 AJ-SETUP-01|An older setup folder (~/Developer/agent-jack-setup) could not be updated; the doctor does not need it.|Nothing to do; you may delete that folder yourself.|Starší složku nastavení (~/Developer/agent-jack-setup) nešlo aktualizovat; doctor ji nepotřebuje.|Není potřeba nic dělat; složku můžete sami smazat.
-AJ-PAIR-00|Pairing is checked in the Agent Jack app, not by the doctor.|In Agent Jack: Settings → Computers & labs → Pair this Mac, and confirm the prompt yourself.|Spárování se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: Nastavení → Computers & labs → Pair this Mac a výzvu potvrďte sami.
-AJ-LOCAL-00|A Bot on this Mac is checked in the Agent Jack app, not by the doctor.|In Agent Jack: Bot → gear → Engine → Select (Advanced) → Lab Local · Codex or Local · Claude Code → Apply, then send one message.|Bot na tomto Macu se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: Bot → ozubené kolečko → Engine → Select (Advanced) → Lab Local · Codex nebo Local · Claude Code → Apply a pošlete jednu zprávu.
+AJ-PAIR-00|Pairing is checked in the Agent Jack app, not by the doctor.|In Agent Jack: Settings → Computers & labs → Connect this computer / Pair this Mac, and confirm the prompt yourself.|Spárování se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: Nastavení → Computers & labs → Připojit tento počítač / Pair this Mac a výzvu potvrďte sami.
+AJ-LOCAL-00|A Bot on this Mac is checked in the Agent Jack app, not by the doctor.|In Agent Jack: type /model in Talk (or Bot → gear → Engine) to pick a Local lab, then send one message.|Bot na tomto Macu se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: napište v Talku /model (nebo Bot → ozubené kolečko → Engine), vyberte Local lab a pošlete jednu zprávu.
 EOF
 }
 # field 2 = sentence, 3 = next action (English); 4 and 5 the same in Czech
@@ -289,10 +289,17 @@ if bad="$(needs "$NET_OK" "$TMP_OK")"; then
   else PINS_OK=AJ-PIN-01; LOCK=""; PINS=""; rec FAIL AJ-PIN-01 versions "lock or versions.env could not be read"; fi
 else PINS_OK="$bad"; skip "$bad" versions; fi
 
-# ---------- 5 our server (never blocks anything) ----------
+# ---------- 5 our server (never blocks anything; also provides live product_version / min_client_version) ----------
 step server
+SRV_VER=""; SRV_MIN=""
 if bad="$(needs "$NET_OK")"; then
-  if curl -fsS --proto '=https' --connect-timeout 15 --max-time 30 -o /dev/null "https://$JACK_HOST/health/ready" 2>/dev/null; then rec PASS AJ-SRV-00 server "$JACK_HOST ready"
+  HF="/dev/null"; [ -z "$TMP_OK" ] && HF="$TMPD/health.json"
+  if curl -fsS --proto '=https' --connect-timeout 15 --max-time 30 -o "$HF" "https://$JACK_HOST/health/ready" 2>/dev/null; then
+    if [ "$HF" != "/dev/null" ] && [ -s "$HF" ]; then
+      sv="$(json_get "$HF" product_version)"; safe "$sv" && SRV_VER="$sv"
+      sm="$(json_get "$HF" min_client_version)"; case "$sm" in [0-9]*.[0-9]*.[0-9]*) safe "$sm" && SRV_MIN="$sm" ;; esac
+    fi
+    rec PASS AJ-SRV-00 server "$JACK_HOST ready${SRV_VER:+ ($SRV_VER)}"
   else rec WARN AJ-SRV-01 server "$JACK_HOST not ready"; fi
 else skip "$bad" server; fi
 
@@ -406,16 +413,34 @@ if [ -z "$T3_OK" ]; then
   done
 fi
 
-# ---------- 11 Tentacles at the lock's tested tag, from the public repo (commit archive, no git) ----------
+# ---------- 11 Tentacles: latest public release >= baseline (never downgrades newer) ----------
 step tentacles
 TL_VER="$(lock_get tentacles.version 2>/dev/null)"; TL_COMMIT="$(lock_get tentacles.commit 2>/dev/null)"; TL_REPO="$(lock_get tentacles.repo 2>/dev/null)"
 TENT_PIN=""; safe "$TL_VER" || TENT_PIN=tentacles.version; hex "$TL_COMMIT" 40 || TENT_PIN=tentacles.commit; ourgh "$TL_REPO" || TENT_PIN=tentacles.repo
+# Optional live lookup of the newest public v* tag on our Tentacles repo (falls back silently to the baseline above)
+if [ -z "$PINS_OK" ] && [ -z "$TENT_PIN" ] && [ -z "$NET_OK" ] && [ -z "$TMP_OK" ]; then
+  TL_TAGS="$TMPD/tentacles-tags.json"
+  if curl -fsSL --proto '=https' --connect-timeout 10 --max-time 15 -o "$TL_TAGS" "https://api.github.com/repos/m-check1B/t3-code-tentacles/tags?per_page=10" 2>/dev/null; then
+    i=0
+    while [ $i -lt 10 ]; do
+      tn="$(json_get "$TL_TAGS" "$i.name")"; ts_sha="$(json_get "$TL_TAGS" "$i.commit.sha")"
+      [ -n "$tn" ] || break
+      case "$tn" in
+        v[0-9]*.[0-9]*.[0-9]*)
+          tv="${tn#v}"
+          if safe "$tv" && hex "$ts_sha" 40 && ge "$tv" "$TL_VER"; then TL_VER="$tv"; TL_COMMIT="$ts_sha"; fi
+          ;;
+      esac
+      i=$((i+1))
+    done
+  fi
+fi
 if ! bad="$(needs "$PINS_OK")"; then skip "$bad" tentacles
 elif [ -n "$TENT_PIN" ]; then TENT_OK=AJ-PIN-01; rec FAIL AJ-PIN-01 tentacles "lock $TENT_PIN missing or not safe"
 else
   TD="$AJ/tentacles/$TL_VER"; cur="$(ver tentacles --version)"
-  if [ "$cur" = "$TL_VER" ]; then TENT_OK=""; rec PASS AJ-TENT-00 tentacles "$cur"
-  elif [ $CAN = 0 ]; then rec FAIL AJ-TENT-01 tentacles "${cur:-missing}, want $TL_VER (check-only)"
+  if [ -n "$cur" ] && ge "$cur" "$TL_VER"; then TENT_OK=""; rec PASS AJ-TENT-00 tentacles "$cur"
+  elif [ $CAN = 0 ]; then rec FAIL AJ-TENT-01 tentacles "${cur:-missing}, want >= $TL_VER (check-only)"
   elif bad="$(needs "$NODE_OK" "$NET_OK" "$DISK_OK")"; then
     f="$TMPD/tentacles.tar.gz"; s="$TD.aj-new-$$"; SWAP_NEW="$s"
     if ! fetch "$TL_REPO/archive/$TL_COMMIT.tar.gz" "$f"; then rec FAIL AJ-TENT-01 tentacles "download of $TL_COMMIT failed"
@@ -425,8 +450,8 @@ else
       printf '%s\n' "$TL_COMMIT" > "$s/.aj-commit"
       if dir_in "$s" "$TD" && (cd "$TD" && npm ci --no-audit --no-fund --loglevel=error >/dev/null 2>&1 && npm link --loglevel=error >/dev/null 2>&1); then
         dir_done; hash -r; cur="$(ver tentacles --version)"
-        if [ "$cur" = "$TL_VER" ]; then TENT_OK=""; rec FIXED AJ-TENT-00 tentacles "$cur @ ${TL_COMMIT:0:12}"
-        else rec FAIL AJ-TENT-02 tentacles "${cur:-missing} comes first on PATH, want $TL_VER"; fi
+        if [ -n "$cur" ] && ge "$cur" "$TL_VER"; then TENT_OK=""; rec FIXED AJ-TENT-00 tentacles "$cur @ ${TL_COMMIT:0:12}"
+        else rec FAIL AJ-TENT-02 tentacles "${cur:-missing} comes first on PATH, want >= $TL_VER"; fi
       else
         dir_back; rmrf "$s"; rec FAIL AJ-TENT-01 tentacles "npm install/link failed"
       fi
@@ -477,6 +502,7 @@ fi
 # ---------- 13 Agent Jack desktop app ----------
 step agent-jack
 JMIN="$(lock_get agentJackSetup.desktopMin 2>/dev/null)"; [ -n "$JMIN" ] || JMIN="$(pin JACK_DESKTOP_MIN)"
+[ -n "$JMIN" ] && [ -n "$SRV_MIN" ] && ge "$SRV_MIN" "$JMIN" && JMIN="$SRV_MIN"
 JA=x64; [ "$ARCH" = arm64 ] && JA=arm64
 dmg_ver() { basename "$1" | sed -nE 's/^AgentJack-[A-Za-z]+-([0-9]+\.[0-9]+\.[0-9]+)-.*/\1/p'; }
 # newest download that is at least the lock's minimum and not older than the installed app (never a downgrade)
@@ -524,7 +550,9 @@ if [ -z "$JMIN" ]; then skip "${PINS_OK:-AJ-PIN-01}" agent-jack-app
 else
   [ $CAN = 0 ] || for d in "$APPS_SYS" "$APPS_HOME"; do leftovers "$d/Agent Jack.app"; done
   JAPP="$(app_path 'Agent Jack' AgentJack)"; JV=""; [ -z "$JAPP" ] || JV="$(plist_ver "$JAPP")"
-  if [ -n "$JV" ] && ge "$JV" "$JMIN"; then rec PASS AJ-JACK-00 agent-jack-app "$JV"
+  if [ -n "$JV" ] && ge "$JV" "$JMIN"; then
+    if [ -n "$SRV_VER" ] && [ "$JV" != "$SRV_VER" ] && ge "$SRV_VER" "$JV"; then rec PASS AJ-JACK-00 agent-jack-app "$JV (latest $SRV_VER; updates in app)"
+    else rec PASS AJ-JACK-00 agent-jack-app "$JV"; fi
   else code=AJ-JACK-01; [ -n "$JV" ] && code=AJ-JACK-02
     if bad="$(needs "$OS_OK" "$DISK_OK")"; then
       if [ $CAN = 0 ]; then rec FAIL "$code" agent-jack-app "${JV:-missing} (check-only)"

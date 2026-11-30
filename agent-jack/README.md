@@ -1,19 +1,19 @@
 # Agent Jack onboarding
 
-**Early adopter?** This is the public setup guide for Agent Jack. On your Mac, paste this one line into Terminal:
+**Early adopter or new teammate?** This is the universal public setup guide for Agent Jack on macOS. It works across all current Agent Jack releases and resolves live release versions automatically. On your Mac, paste this one line into Terminal:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack/doctor.sh)"
 ```
 
-The **Agent Jack doctor** checks your Mac, installs what is missing (the Agent Jack app, the official T3 Code (Beta), our Tentacles, Codex CLI, Claude Code CLI), repairs what is broken and ends with one report. It asks you once at the start, never asks for a password, deletes only its own files (older app copies are kept in ~/.agent-jack/replaced-apps), and is safe to run again. You sign in yourself; nobody sees your passwords.
+The **Agent Jack doctor** checks your Mac, installs what is missing (the signed & Apple-notarized Agent Jack desktop app, official T3 Code (Beta), the latest compatible Tentacles, Codex CLI, Claude Code CLI, Node.js, and the estate classifier), repairs what is broken, never downgrades newer versions, and ends with one report. It asks you once at the start, never asks for a password, deletes only its own files (older app copies are kept in `~/.agent-jack/replaced-apps`), and is safe to run again. You sign in yourself; nobody sees your passwords.
 
-Prefer your coding agent (Codex, Claude Code, …)? Tell it:
+Prefer your coding agent (Antigravity, Claude Code, Codex, …)? Tell it:
 
 > Read https://github.com/m-check1B/onboarding/blob/main/agent-jack/AGENTS.md and set up Agent Jack on my Mac with its doctor.
 
-What a finished Mac looks like, piece by piece with the exact versions we tested, is in [CHECKLIST.md](CHECKLIST.md). When something stays red, reply to the welcome e-mail with the report the doctor prints at the end.
+After setup, the Agent Jack desktop app updates itself automatically (**Settings → About & Updates** or menu bar **Agent Jack → Check for Updates…**), and T3 Code (Beta) updates itself too. What a finished Mac looks like, piece by piece, is in [CHECKLIST.md](CHECKLIST.md). When something stays red, reply to the welcome e-mail with the report the doctor prints at the end.
 
-Related public repos: [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup) (the tested versions in `versions.env`; Windows setup) and [t3-code-tentacles](https://github.com/m-check1B/t3-code-tentacles) (how Jack drives coding agents through T3 Code).
+Related public repos: [t3-code-tentacles](https://github.com/m-check1B/t3-code-tentacles) (how Jack drives coding agents through T3 Code) and [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup) (Windows setup and baseline pins).
 
-Česky: Na Macu vložte do Terminálu řádek výše. Agent Jack doctor zkontroluje Mac, nainstaluje, co chybí, opraví, co nefunguje, a na konci vypíše jeden report; zeptá se jednou na začátku a nikdy nechce heslo. Raději se svým agentem? Řekněte mu: „Přečti si https://github.com/m-check1B/onboarding/blob/main/agent-jack/AGENTS.md a nastav mi Agent Jacka na Macu jeho doctorem.“ Přihlašujete se vždy sami. Cílový stav Macu je v [CHECKLIST.md](CHECKLIST.md).
+Česky: Na Macu vložte do Terminálu řádek výše. Agent Jack doctor zkontroluje Mac, nainstaluje, co chybí, opraví, co nefunguje, nikdy nedowngraduje novější verze a na konci vypíše jeden report; zeptá se jednou na začátku a nikdy nechce heslo. Raději se svým agentem? Řekněte mu: „Přečti si https://github.com/m-check1B/onboarding/blob/main/agent-jack/AGENTS.md a nastav mi Agent Jacka na Macu jeho doctorem.“ Přihlašujete se vždy sami. Desktopová aplikace Agent Jack se pak aktualizuje sama (**Nastavení → About & Updates** nebo v horní liště **Agent Jack → Check for Updates…**). Cílový stav Macu je v [CHECKLIST.md](CHECKLIST.md).

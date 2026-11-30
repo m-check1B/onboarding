@@ -140,14 +140,20 @@ def check_setup(root, lock):
 def check_onboarding(root, lock):
     ob, errs = lock["onboarding"], []
     guide = (root / ob["guide"]).read_text()
+    universal = ob.get("mode") == "universal" or ob.get("desktopVersion") == "universal"
     m = re.search(r"Written for \*\*Agent Jack (\d+\.\d+\.\d+)\*\*", guide)
-    if not m or m.group(1) != ob["desktopVersion"]:
-        errs.append(f"{ob['guide']}: 'Written for **Agent Jack {m.group(1) if m else '?'}**', lock says {ob['desktopVersion']}")
+    if universal:
+        if m:
+            errs.append(f"{ob['guide']}: universal onboarding must not pin Agent Jack {m.group(1)} in prose")
+    else:
+        if not m or m.group(1) != ob["desktopVersion"]:
+            errs.append(f"{ob['guide']}: 'Written for **Agent Jack {m.group(1) if m else '?'}**', lock says {ob['desktopVersion']}")
     for tag in sorted(set(re.findall(r"(?:agent-jack-setup|setup|git checkout) (v\d+\.\d+\.\d+)", guide))):
         if tag != lock["agentJackSetup"]["tag"]:
             errs.append(f"{ob['guide']}: names setup {tag}, lock says {lock['agentJackSetup']['tag']}")
-    if git(root, "merge-base", "--is-ancestor", ob["revision"], "HEAD") is None:
-        errs.append(f"agent-jack/stack-lock/stack.lock.json: onboarding.revision {ob['revision'][:12]} is not in this branch")
+    rev = ob.get("revision", "")
+    if rev and rev != "universal" and git(root, "merge-base", "--is-ancestor", rev, "HEAD") is None:
+        errs.append(f"agent-jack/stack-lock/stack.lock.json: onboarding.revision {rev[:12]} is not in this branch")
     return errs
 
 
@@ -232,6 +238,15 @@ def _self_test(base):
     assert run("setup", s, s)[0].startswith("versions.env: SETUP_TAG")
     (o / "g.md").write_text("Written for **Agent Jack 1.2.3**. Run `git checkout v9.9.9`.")
     assert run("onboarding", o, o)[0].startswith("g.md: names setup v9.9.9")
+    # Universal onboarding: refuses a hardcoded "Written for" version, passes without one.
+    ulock = json.loads(json.dumps(lock))
+    ulock["onboarding"] = {"guide": "g.md", "mode": "universal", "revision": "universal", "desktopVersion": "universal"}
+    (o / "stack.lock.json").write_text(json.dumps(ulock))
+    (o / "g.md").write_text("Applies to all current Agent Jack releases.")
+    assert run("onboarding", o, o) == []
+    (o / "g.md").write_text("Written for **Agent Jack 1.2.3**.")
+    assert run("onboarding", o, o)[0].startswith("g.md: universal onboarding must not pin")
+    (o / "stack.lock.json").write_text(json.dumps(lock))
     # A proven T3 range: the pending marker no longer excuses the setup T3 lines.
     lock["t3"].update(tag="v0.1.11", minimum="0.1.0", testedThrough="0.1.11")
     (t / "stack.lock.json").write_text(json.dumps(lock))

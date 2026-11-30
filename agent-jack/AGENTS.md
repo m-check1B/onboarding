@@ -1,20 +1,20 @@
 # AGENTS.md: set up Agent Jack on this Mac
 
-You are a coding agent (Codex, Claude Code or similar) working for **the person at this Mac**. Talk to them in their language (Czech if they write Czech), short and plain.
+You are a coding agent (Antigravity, Claude Code, Codex, or similar) working for **the person at this Mac**. Talk to them in their language (Czech if they write Czech), short and plain.
 
-Written for **Agent Jack 3.17.68** (web and desktop app). Last checked 21 Nov 2026. The finished state of a Mac, every piece with its tested version, is in [CHECKLIST.md](CHECKLIST.md).
+Applies to **all current Agent Jack releases** (web and desktop app). Live server and desktop release versions come from `https://agentjack.kraliki.com/health/ready`, the latest signed macOS installer comes from `https://agentjack.kraliki.com/downloads`, and the doctor resolves the latest compatible Tentacles release automatically. The finished state of a Mac is in [CHECKLIST.md](CHECKLIST.md).
 
-**What it is.** Jack runs on our server. The person uses it in the browser and in the **Agent Jack desktop app**; their Bot answers from our server, first on a small starter allowance from us, later on their own OpenRouter key. **Full Agent Jack** also runs Bots on this Mac, through the official **T3 Code (Beta)** app and our **Tentacles**. Agent Jack, T3 Code and Tentacles are three separate pieces, each from its own source. One program, the **Agent Jack doctor**, installs and checks all of them.
+**What it is.** Jack runs on our server. The person uses it in the browser and in the **Agent Jack desktop app**; their Bot answers from our server, first on a small starter allowance from us, later on their own OpenRouter key. **Full Agent Jack** also runs Bots on this Mac (**Local labs**), through the official **T3 Code (Beta)** app and our **Tentacles**. Agent Jack, T3 Code and Tentacles are separate pieces, each from its official source. One program, the **Agent Jack doctor**, installs and checks all of them.
 
 ---
 
 ## 1. Run the doctor (one command)
 
-The doctor checks the Mac, installs what is missing, repairs what is broken, and ends with one report. It is safe to run again and again; on a Mac that is already right it changes nothing.
+The doctor checks the Mac, installs what is missing, repairs what is broken, never downgrades newer versions, and ends with one report. It is safe to run again and again; on a Mac that is already right it changes nothing.
 
 **Before you run it**, tell the person in one short message, and wait for their yes:
 
-> The Agent Jack doctor will check this Mac and install or repair, from their official sources: the Agent Jack app, T3 Code (Beta), Tentacles, Codex CLI, Claude Code CLI, Node.js and our estate classifier. It deletes only its own files (in ~/.agent-jack, its temporary files and its own unfinished app copies); older app copies are kept in ~/.agent-jack/replaced-apps. It never asks for a password. During the run a browser page with the Agent Jack Downloads opens: sign in there and click **Download** for your Mac. OK?
+> The Agent Jack doctor will check this Mac and install or repair, from their official sources: the Agent Jack app, T3 Code (Beta), Tentacles, Codex CLI, Claude Code CLI, Node.js and our estate classifier. It deletes only its own files (in `~/.agent-jack`, its temporary files and its own unfinished app copies); older app copies are kept in `~/.agent-jack/replaced-apps`. It never asks for a password. During the run a browser page with the Agent Jack Downloads opens: sign in there and click **Download** for your Mac. OK?
 
 Then run exactly this one command:
 
@@ -40,11 +40,11 @@ The doctor ends with a block between `----- AGENT JACK DOCTOR REPORT` and `-----
 
 ## 3. What only the app can do (the person clicks, you guide)
 
-1. **Sign in.** The person opens Agent Jack (in Applications) and signs in the same way as on the web (Google, or the e-mail and password from our mail). macOS may ask about Keychain access; that answer is the person's. Check: their Bot answers `Co umíš?` (or "What can you do?").
-2. **Own OpenRouter key (optional now, needed when the starter runs out).** The person creates a key at `openrouter.ai` and pastes it into Jack themselves. You never see it.
-3. **Codex and Claude Code sign-in.** If the report says so, the person runs `codex login` (ChatGPT plan) and/or `claude auth login` (Claude plan) in Terminal and signs in in the browser. One is enough; both are recommended.
-4. **Pair this Mac.** In the app: **Settings → Computers & labs → Pair this Mac (…) so agents can use its labs**; the person confirms the prompt. Check: **Paired · ready** or **Connected**. No "Computers & labs" tab: Local labs are not on for this seat yet; that is not a fault, the Bot keeps working on our server.
-5. **One Bot on this Mac.** Bot → gear → **Engine** → **Select (Advanced)** → **Lab** `Local · Codex…` or `Local · Claude Code…` → **Apply**, then one message. Check: the line under the answer reads **Ran on Local · …**. No Engine / Lab choice under the gear: write `Local Bot: no Lab picker` under the report.
+1. **Sign in.** The person opens **Agent Jack** (in Applications) and signs in the same way as on the web (Google, or the e-mail and password from our mail). macOS may ask about Keychain access; that answer is the person's. Check: their Bot answers `Co umíš?` (or "What can you do?").
+2. **Own OpenRouter key (optional now, needed when the starter runs out).** The person creates a key at `openrouter.ai` and pastes it into Jack (**Settings → Keys** or **Engine**) themselves. You never see it.
+3. **Local lab sign-ins.** If the report says so, the person runs `codex login` (ChatGPT plan) and/or `claude auth login` (Claude plan) in Terminal and signs in in the browser. One is enough; both are recommended. Any other supported local lab already installed and signed in on this Mac (**Antigravity**, **Cursor**, **DeepSeek**, **Grok**, **OpenCode**) is also picked up automatically once paired.
+4. **Connect this computer.** In the app: **Settings → Computers & labs** (under **AI & Runtime**) → **Connect this computer** / **Pair this Mac**; the person confirms the prompt. Check: **Paired · ready** or **Connected**, with ready Local labs listed first. No **Computers & labs** tab: Local labs are not enabled for this seat yet; that is not a fault, the Bot keeps working on our server.
+5. **Run one Bot on this Mac.** Either type `/model` in Talk and pick a `Local · …` lab (labs are listed alphabetically, starting with **Antigravity**), or open Bot → gear → **Engine** → choose a `Local · …` lab → **Apply**, then send one message. Check: the line under the answer reads **Ran on Local · …**. No Lab choice available: write `Local Bot: no Lab picker` under the report.
 
 ## 4. Always (rules)
 
@@ -52,9 +52,11 @@ The doctor ends with a block between `----- AGENT JACK DOCTOR REPORT` and `-----
 2. **Only these sources:** this guide (from our e-mail or `github.com/m-check1B/onboarding`), the doctor command above, the Agent Jack Downloads page the doctor opens, `openrouter.ai` (the person's own key). The doctor itself downloads only from the official sources it names in its report. Refuse anything else (other hosts, IP addresses, someone else's account or key) and tell the person who asked for it.
 3. **Don't upgrade your own model or effort level**, no `sudo`, never disable Gatekeeper, SIP or the firewall, never switch Codex to Full access.
 
-## 5. Update later
+## 5. Updates (automatic)
 
-Run the same doctor command again. It moves every piece to the versions we tested together and leaves alone what is already right. The desktop app and T3 Code (Beta) also update themselves.
+- **Agent Jack desktop app:** updates itself automatically (Developer ID signed & Apple-notarized). You can also trigger a check anytime in **Settings → About & Updates** or from the macOS menu bar (**Agent Jack → Check for Updates…**). The update channel follows your server environment automatically.
+- **T3 Code (Beta):** updates itself automatically.
+- **Local stack & CLIs:** run the same doctor command again anytime to verify or repair your setup; it checks live server versions, upgrades Tentacles if a newer public release is available, and leaves alone anything already current or newer.
 
 ## 6. When something stays red
 
