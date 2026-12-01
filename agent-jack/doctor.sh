@@ -9,11 +9,11 @@
 set -u
 umask 022
 
-DOCTOR_VERSION=2026.11.29.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
-JACK_HOST=agentjack.kraliki.com   # the one place the Agent Jack host is named (KRA-10094: moves before 25 Dec 2026)
+DOCTOR_VERSION=2026.12.01.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
+JACK_HOST=agentjack.si2infra.com  # the one place the Agent Jack host is named
 DOCTOR_BASE=https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack   # the doctor, the lock and the pins copy
 JACK_BUNDLE_ID=com.verduona.agentjack
-JACK_TEAM_ID=QAF65J7554           # Developer ID Application: Verduona s.r.o.
+JACK_TEAM_ID=QAF65J7554           # Apple Developer ID Team
 # fixed, never read from a download: the pins may only agree with them (B3 P2-1)
 T3_APP_NAME="T3 Code (Beta)"; T3_ID=com.t3tools.t3code
 T3_LEGACY="T3 Code TPLUS|T3 Code (Alpha)"; T3_LEGACY_IDS=" com.t3tools.t3code com.verduona.t3code-tplus "   # only these move aside
@@ -535,7 +535,7 @@ jack_install() { # $1 dmg; returns 0 when installed
   if [ "$(plist_id "$m")" != "$JACK_BUNDLE_ID" ] \
      || ! codesign --verify --deep --strict -R="anchor apple generic and certificate leaf[subject.OU] = \"$JACK_TEAM_ID\"" "$m" >/dev/null 2>&1 \
      || ! spctl -a -t exec "$m" >/dev/null 2>&1; then
-    detach; rec FAIL AJ-JACK-03 agent-jack-app "$base failed the signature check for Verduona ($JACK_TEAM_ID)"; return 1; fi
+    detach; rec FAIL AJ-JACK-03 agent-jack-app "$base failed the signature check ($JACK_TEAM_ID)"; return 1; fi
   cur="$(app_path 'Agent Jack' AgentJack)"; dest="$(app_dest 'Agent Jack' AgentJack)/Agent Jack.app"
   stage_from "$m" "$dest" || { detach; rec FAIL AJ-JACK-06 agent-jack-app "could not copy into ${dest%/*}"; return 1; }
   s="$STAGED"; detach; quit_app "Agent Jack"

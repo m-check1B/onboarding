@@ -2,7 +2,7 @@
 
 You are a coding agent (Antigravity, Claude Code, Codex, or similar) working for **the person at this Mac**. Talk to them in their language (Czech if they write Czech), short and plain.
 
-Applies to **all current Agent Jack releases** (web and desktop app). Live server and desktop release versions come from `https://agentjack.kraliki.com/health/ready`, the latest signed macOS installer comes from `https://agentjack.kraliki.com/downloads`, and the doctor resolves the latest compatible Tentacles release automatically. The finished state of a Mac is in [CHECKLIST.md](CHECKLIST.md).
+Applies to **all current Agent Jack releases** (web and desktop app). Sign-in lives at `https://agentjack.si2infra.com/sign-in`, live server and desktop release versions come from `https://agentjack.si2infra.com/health/ready`, the latest signed macOS installer comes from `https://agentjack.si2infra.com/downloads`, and the doctor resolves the latest compatible Tentacles release automatically. The finished state of a Mac is in [CHECKLIST.md](CHECKLIST.md).
 
 **What it is.** Jack runs on our server. The person uses it in the browser and in the **Agent Jack desktop app**; their Bot answers from our server, first on a small starter allowance from us, later on their own OpenRouter key. **Full Agent Jack** also runs Bots on this Mac (**Local labs**), through the official **T3 Code (Beta)** app and our **Tentacles**. Agent Jack, T3 Code and Tentacles are separate pieces, each from its official source. One program, the **Agent Jack doctor**, installs and checks all of them.
 
@@ -40,7 +40,7 @@ The doctor ends with a block between `----- AGENT JACK DOCTOR REPORT` and `-----
 
 ## 3. What only the app can do (the person clicks, you guide)
 
-1. **Sign in.** The person opens **Agent Jack** (in Applications) and signs in the same way as on the web (Google, or the e-mail and password from our mail). macOS may ask about Keychain access; that answer is the person's. Check: their Bot answers `Co umíš?` (or "What can you do?").
+1. **Sign in.** The person opens **Agent Jack** (in Applications) — or `https://agentjack.si2infra.com/sign-in` on the web — and signs in (Google, or e-mail and password). macOS may ask about Keychain access; that answer is the person's. Check: their Bot answers `Co umíš?` (or "What can you do?").
 2. **Own OpenRouter key (optional now, needed when the starter runs out).** The person creates a key at `openrouter.ai` and pastes it into Jack (**Settings → Keys** or **Engine**) themselves. You never see it.
 3. **Local lab sign-ins.** If the report says so, the person runs `codex login` (ChatGPT plan) and/or `claude auth login` (Claude plan) in Terminal and signs in in the browser. One is enough; both are recommended. Any other supported local lab already installed and signed in on this Mac (**Antigravity**, **Cursor**, **DeepSeek**, **Grok**, **OpenCode**) is also picked up automatically once paired.
 4. **Connect this computer.** In the app: **Settings → Computers & labs** (under **AI & Runtime**) → **Connect this computer** / **Pair this Mac**; the person confirms the prompt. Check: **Paired · ready** or **Connected**, with ready Local labs listed first. No **Computers & labs** tab: Local labs are not enabled for this seat yet; that is not a fault, the Bot keeps working on our server.

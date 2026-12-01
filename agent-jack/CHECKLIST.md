@@ -2,8 +2,9 @@
 
 This checklist is **release-universal**: exact patch numbers and commit hashes are never hardcoded here, so it stays accurate across every new Agent Jack and Tentacles release.
 
-- **Current server & desktop release:** served live at `https://agentjack.kraliki.com/health/ready` (`product_version`, `min_client_version`).
-- **Latest signed macOS desktop installer:** `https://agentjack.kraliki.com/downloads` (signed in).
+- **Web sign-in:** `https://agentjack.si2infra.com/sign-in`
+- **Current server & desktop release:** served live at `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`).
+- **Latest signed macOS desktop installer:** `https://agentjack.si2infra.com/downloads` (signed in).
 - **Latest compatible Tentacles release:** resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (with compatibility floors in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor).
 
 Agent Jack, T3 Code (Beta) and Tentacles are separate components from their own official sources. The **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) gets a Mac into this state in one run, and never downgrades anything already current or newer.
@@ -21,7 +22,7 @@ Agent Jack, T3 Code (Beta) and Tentacles are separate components from their own 
 | # | What | Requirement | Where it comes from | How to check |
 |---|---|---|---|---|
 | 1 | macOS | 14 or newer (Apple silicon recommended; Intel supported) | Apple (System Settings → General → Software Update) | `sw_vers -productVersion` |
-| 2 | Agent Jack desktop app | At or above the server's required minimum (auto-updates to the current release) | `https://agentjack.kraliki.com/downloads`, signed in. Never from GitHub or anywhere else. | `defaults read "/Applications/Agent Jack.app/Contents/Info" CFBundleShortVersionString` (or `~/Applications`). The doctor installs a download only when its SHA-256 matches the 12-hex prefix in its filename, its bundle id is `com.verduona.agentjack`, and it passes `codesign` for `Verduona s.r.o. (QAF65J7554)` + Gatekeeper (`spctl`). |
+| 2 | Agent Jack desktop app | At or above the server's required minimum (auto-updates to the current release) | `https://agentjack.si2infra.com/downloads`, signed in. Never from GitHub or anywhere else. | `defaults read "/Applications/Agent Jack.app/Contents/Info" CFBundleShortVersionString` (or `~/Applications`). The doctor installs a download only when its SHA-256 matches the 12-hex prefix in its filename, its bundle id is `com.verduona.agentjack`, and it passes `codesign` for Apple Developer ID Team `QAF65J7554` + Gatekeeper (`spctl`). |
 
 With rows 1 and 2 the person can sign in and their Bot answers from our server. That is a complete setup for someone who does not run Bots on their own Mac.
 
@@ -61,4 +62,4 @@ One signed-in local lab (e.g. Codex or Claude Code) is enough to start; the doct
 
 ## 5. How this guide stays universal
 
-This repository holds **only compatibility floors and verified bootstrap checksums** (`agent-jack/stack-lock/versions.env` and `stack.lock.json`) — never per-release Agent Jack or Tentacles patch pins in prose. Live release versions come from `https://agentjack.kraliki.com/health/ready`, latest Tentacles tags resolve from `github.com/m-check1B/t3-code-tentacles`, and CI checks enforce that no release-specific numbers creep back into the guides.
+This repository holds **only compatibility floors and verified bootstrap checksums** (`agent-jack/stack-lock/versions.env` and `stack.lock.json`) — never per-release Agent Jack or Tentacles patch pins in prose. Live release versions come from `https://agentjack.si2infra.com/health/ready`, latest Tentacles tags resolve from `github.com/m-check1B/t3-code-tentacles`, and CI checks enforce that no release-specific numbers creep back into the guides.
