@@ -9,11 +9,13 @@
 set -u
 umask 022
 
-DOCTOR_VERSION=2026.12.01.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
+DOCTOR_VERSION=2026.12.02.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
 JACK_HOST=agentjack.si2infra.com  # the one place the Agent Jack host is named
 DOCTOR_BASE=https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack   # the doctor, the lock and the pins copy
 JACK_BUNDLE_ID=com.verduona.agentjack
 JACK_TEAM_ID=QAF65J7554           # Apple Developer ID Team
+SI2MAC_APPCAST=https://downloads.si2infra.com/si2mac/appcast.xml
+SI2MAC_BUNDLE_ID=com.verduona.si2mac
 # fixed, never read from a download: the pins may only agree with them (B3 P2-1)
 T3_APP_NAME="T3 Code (Beta)"; T3_ID=com.t3tools.t3code
 T3_LEGACY="T3 Code TPLUS|T3 Code (Alpha)"; T3_LEGACY_IDS=" com.t3tools.t3code com.verduona.t3code-tplus "   # only these move aside
@@ -88,6 +90,7 @@ AJ-JACK-05|The Agent Jack download is for the other kind of Mac chip.|On the Dow
 AJ-JACK-06|The Agent Jack app could not be put in place; any copy you had is unchanged.|Quit Agent Jack (⌘Q), then run the doctor again.|Aplikaci Agent Jack nešlo umístit; případná dosavadní kopie zůstala beze změny.|Ukončete Agent Jack (⌘Q) a spusťte doctor znovu.
 AJ-JACK-07|The new Agent Jack app could not be put in place and the previous copy could not be moved back; it is kept, hidden, where the line says.|Quit Agent Jack (⌘Q), then run the doctor again: it puts the previous copy back first.|Novou aplikaci Agent Jack nešlo umístit a předchozí kopii nešlo vrátit zpět; je uschovaná skrytě tam, kde uvádí řádek.|Ukončete Agent Jack (⌘Q) a spusťte doctor znovu: nejdřív vrátí předchozí kopii na místo.
 AJ-CHROME-01|Google Chrome is not installed; you only need it for the optional browser extensions.|If you want them, install Chrome from https://www.google.com/chrome yourself.|Google Chrome není nainstalovaný; potřebujete ho jen pro volitelná rozšíření prohlížeče.|Pokud je chcete, nainstalujte si Chrome sami z https://www.google.com/chrome.
+AJ-SI2MAC-01|si2mac (optional Mac companion for monitoring AI labs, safe cache cleanup and quiet fan control) is not installed.|Run the doctor with --yes to install the signed, Apple-notarized si2mac app automatically, or visit https://si2people.com/en/si2mac/.|si2mac (volitelný pomocník pro Mac na sledování AI labů, bezpečný úklid cache a tiché řízení ventilátoru) není nainstalovaný.|Spusťte doctor s --yes pro automatickou instalaci podepsané a Applem notářsky ověřené aplikace si2mac, nebo navštivte https://si2people.com/cs/si2mac/.
 AJ-SETUP-01|An older setup folder (~/Developer/agent-jack-setup) could not be updated; the doctor does not need it.|Nothing to do; you may delete that folder yourself.|Starší složku nastavení (~/Developer/agent-jack-setup) nešlo aktualizovat; doctor ji nepotřebuje.|Není potřeba nic dělat; složku můžete sami smazat.
 AJ-PAIR-00|Pairing is checked in the Agent Jack app, not by the doctor.|In Agent Jack: Settings → Computers & labs → Connect this computer / Pair this Mac, and confirm the prompt yourself.|Spárování se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: Nastavení → Computers & labs → Připojit tento počítač / Pair this Mac a výzvu potvrďte sami.
 AJ-LOCAL-00|A Bot on this Mac is checked in the Agent Jack app, not by the doctor.|In Agent Jack: type /model in Talk (or Bot → gear → Engine) to pick a Local lab, then send one message.|Bot na tomto Macu se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: napište v Talku /model (nebo Bot → ozubené kolečko → Engine), vyberte Local lab a pošlete jednu zprávu.
@@ -306,8 +309,9 @@ else skip "$bad" server; fi
 # ---------- 6 Node.js ----------
 step node
 NODE_VERSION="$(pin NODE_VERSION)"; NODE_MIN="$(pin NODE_MIN_MAJOR)"; [ -n "$NODE_MIN" ] || NODE_MIN=22
-PROFILE="$HOME/.zprofile"; case "${SHELL:-}" in */bash) PROFILE="$HOME/.bash_profile" ;; esac
-PATHLINE='export PATH="$HOME/.agent-jack/node/bin:$PATH"   # Agent Jack doctor'
+PROFILE="$HOME/.zprofile"; RCFILE="$HOME/.zshrc"
+case "${SHELL:-}" in */bash) PROFILE="$HOME/.bash_profile"; RCFILE="$HOME/.bashrc" ;; esac
+PATHLINE='export PATH="$HOME/.agent-jack/node/bin:$HOME/.local/bin:$PATH"   # Agent Jack doctor'
 node_ok() { local v; v="$(ver node --version)"; [ -n "$v" ] && [ "${v%%.*}" -ge "$NODE_MIN" ] 2>/dev/null && [ -w "$(npm prefix -g 2>/dev/null)/bin" ]; }
 [ -x "$AJ/node/bin/node" ] && PATH="$AJ/node/bin:$PATH" && export PATH
 if node_ok; then NODE_OK=""; rec PASS AJ-NODE-00 node "$(ver node --version)"
@@ -327,11 +331,14 @@ elif bad="$(needs "$NET_OK" "$PINS_OK" "$DISK_OK")"; then
     if node_ok; then NODE_OK=""; rec FIXED AJ-NODE-00 node "$NODE_VERSION in ~/.agent-jack/node"; else rec FAIL AJ-NODE-01 node "installed but does not run"; fi
   fi
 else rec FAIL AJ-NODE-01 node "missing"; skip "$bad" node-install; fi
-# GUI apps (T3 Code, Agent Jack) read PATH from the login shell: one marked line, written once
+# GUI apps (T3 Code, Agent Jack) read PATH from the login shell; interactive Terminal windows read RCFILE
 if [ -z "$NODE_OK" ] && [ "$(command -v node)" = "$AJ/node/bin/node" ]; then
   if grep -qF '.agent-jack/node/bin' "$PROFILE" 2>/dev/null; then :
   elif [ $CAN = 1 ] && { printf '\n%s\n' "$PATHLINE" >> "$PROFILE"; } 2>/dev/null; then rec FIXED AJ-PATH-00 login-path "${PROFILE/#"$HOME"/$TILDE}"
   else rec WARN AJ-PATH-01 login-path "${PROFILE/#"$HOME"/$TILDE} not changed"; fi
+  if [ $CAN = 1 ] && ! grep -qF '.agent-jack/node/bin' "$RCFILE" 2>/dev/null; then
+    printf '\n%s\n' "$PATHLINE" >> "$RCFILE" 2>/dev/null || true
+  fi
 fi
 
 # ---------- 7-8 Codex CLI and Claude Code CLI (exact pins from versions.env, never latest) ----------
@@ -565,6 +572,39 @@ fi
 # ---------- 14 Google Chrome ----------
 GCH="$(app_path 'Google Chrome')"
 if [ -n "$GCH" ]; then rec PASS AJ-CHROME-00 google-chrome "$(plist_ver "$GCH")"; else rec WARN AJ-CHROME-01 google-chrome missing; fi
+
+# ---------- 14b si2mac (recommended Mac companion, Apple Developer ID + notarized) ----------
+SAPP="$(app_path 'si2mac')"
+if [ -n "$SAPP" ] && [ "$(plist_id "$SAPP")" = "$SI2MAC_BUNDLE_ID" ]; then
+  rec PASS AJ-SI2MAC-00 si2mac "$(plist_ver "$SAPP")"
+elif [ $CAN = 0 ]; then
+  rec WARN AJ-SI2MAC-01 si2mac "missing (optional companion)"
+elif bad="$(needs "$OS_OK" "$NET_OK" "$DISK_OK" "$PINS_OK")"; then
+  sf="$TMPD/si2mac-appcast.xml"; sz="$TMPD/si2mac.zip"; su="$TMPD/si2mac-unpack"
+  surl=""
+  if fetch "$SI2MAC_APPCAST" "$sf"; then
+    surl="$(sed -nE 's/.*url="(https:\/\/downloads\.si2infra\.com\/si2mac\/[^"]+\.zip)".*/\1/p' "$sf" | head -1)"
+  fi
+  if [ -n "$surl" ] && fetch "$surl" "$sz" && mkdir -p "$su" && ditto -xk "$sz" "$su" 2>/dev/null; then
+    sm="$(ls -d "$su"/*.app 2>/dev/null | head -1)"
+    if [ -n "$sm" ] && [ -d "$sm" ] && [ "$(plist_id "$sm")" = "$SI2MAC_BUNDLE_ID" ] \
+       && codesign --verify --deep --strict -R="anchor apple generic and certificate leaf[subject.OU] = \"$JACK_TEAM_ID\"" "$sm" >/dev/null 2>&1 \
+       && spctl -a -t exec "$sm" >/dev/null 2>&1; then
+      sdest="$(app_dest 'si2mac')/si2mac.app"
+      if stage_from "$sm" "$sdest" && swap_in "$STAGED" "$sdest"; then
+        rec FIXED AJ-SI2MAC-00 si2mac "$(plist_ver "$sdest"), signature verified (codesign, Gatekeeper)"
+      else
+        rec WARN AJ-SI2MAC-01 si2mac "optional companion could not be installed"
+      fi
+    else
+      rec WARN AJ-SI2MAC-01 si2mac "optional companion signature check failed"
+    fi
+  else
+    rec WARN AJ-SI2MAC-01 si2mac "missing (optional companion)"
+  fi
+else
+  skip "$bad" si2mac
+fi
 
 # ---------- 15 an older setup folder (KRA-10942): fetch tags, move to the lock's tag; never a second clone ----------
 SD="$HOME/Developer/agent-jack-setup"

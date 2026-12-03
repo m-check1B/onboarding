@@ -1,65 +1,109 @@
-# Target setup on a Mac: what is installed and how it stays current
+# Agent Jack — All-in-One Local & Edge Readiness Checklist (macOS)
 
-This checklist is **release-universal**: exact patch numbers and commit hashes are never hardcoded here, so it stays accurate across every new Agent Jack and Tentacles release.
+> **Who this paper is for:** Both **the person at this Mac** and **their coding agent** (Antigravity, Claude Code, Codex, Cursor, or any other AI IDE). Follow top-to-bottom until every box is checked.
+>
+> **Release-universal:** Exact patch numbers and commit hashes are never hardcoded here, so this paper stays accurate across every Agent Jack and Tentacles release.
 
 - **Web sign-in:** `https://agentjack.si2infra.com/sign-in`
-- **Current server & desktop release:** served live at `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`).
-- **Latest signed macOS desktop installer:** `https://agentjack.si2infra.com/downloads` (signed in).
-- **Latest compatible Tentacles release:** resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (with compatibility floors in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor).
+- **Current live server & desktop release:** `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`)
+- **Latest signed macOS desktop installer:** `https://agentjack.si2infra.com/downloads` (signed in)
+- **Latest compatible Tentacles release:** resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (compatibility floors live in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor)
 
-Agent Jack, T3 Code (Beta) and Tentacles are separate components from their own official sources. The **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) gets a Mac into this state in one run, and never downgrades anything already current or newer.
+Agent Jack, T3 Code (Beta), Tentacles, and your AI IDEs/CLIs are separate components from their own official sources. The **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) installs and verifies the software stack in one run and never downgrades anything already current or newer.
 
-## One command checks all of it
+---
+
+## Quick Verification Command (changes nothing)
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack/doctor.sh)" doctor --check
 ```
 
-`--check` changes nothing. Expected: no line that starts with `FAIL`. Two lines always say `SKIP … manual`: `AJ-PAIR-00` and `AJ-LOCAL-00` (rows 10 and 11, checked in the app). Every other line that is not `PASS` names its own next step.
+Expected: zero `FAIL` lines. Two lines always say `SKIP … manual`: `AJ-PAIR-00` and `AJ-LOCAL-00` (verified in Section 4 below). Every other non-`PASS` line names its own next action.
 
-## 1. Every Mac (Agent Jack in the browser and the desktop app)
+---
 
-| # | What | Requirement | Where it comes from | How to check |
+## Section 1 — Base Mac & Account (Required on Every Mac)
+
+With Section 1 checked, the person can sign in and their Bot answers from our server.
+
+| Done | # | Requirement | Source | How to verify (human or agent) |
 |---|---|---|---|---|
-| 1 | macOS | 14 or newer (Apple silicon recommended; Intel supported) | Apple (System Settings → General → Software Update) | `sw_vers -productVersion` |
-| 2 | Agent Jack desktop app | At or above the server's required minimum (auto-updates to the current release) | `https://agentjack.si2infra.com/downloads`, signed in. Never from GitHub or anywhere else. | `defaults read "/Applications/Agent Jack.app/Contents/Info" CFBundleShortVersionString` (or `~/Applications`). The doctor installs a download only when its SHA-256 matches the 12-hex prefix in its filename, its bundle id is `com.verduona.agentjack`, and it passes `codesign` for Apple Developer ID Team `QAF65J7554` + Gatekeeper (`spctl`). |
+| [ ] | 1 | **macOS 14 or newer** (Apple silicon recommended; Intel supported; 16 GB+ RAM & 20 GB+ free disk recommended) | System Settings → General → Software Update | `sw_vers -productVersion` |
+| [ ] | 2 | **Agent Jack desktop app** installed in `/Applications/Agent Jack.app` (or `~/Applications`), at or above server minimum, signed & notarized | `https://agentjack.si2infra.com/downloads` (signed in; never GitHub or third-party mirrors) | `defaults read "/Applications/Agent Jack.app/Contents/Info" CFBundleShortVersionString` · `spctl -a -t exec -vv "/Applications/Agent Jack.app"` (bundle `com.verduona.agentjack`, Team `QAF65J7554`) |
+| [ ] | 3 | **Clean `/Applications` install hygiene** — every app (`Agent Jack`, `T3 Code (Beta)`, `Antigravity` / other IDE, `si2mac`, `Google Chrome`) runs from `/Applications` (or `~/Applications`), **never** from a mounted `.dmg` under `/Volumes/` | Eject mounted DMGs and remove installer `.dmg` files from `~/Downloads` after copying to `/Applications` | `ls /Volumes/` shows no leftover installer volumes; `pgrep -fl "/Volumes/"` returns nothing |
+| [ ] | 4 | **Signed in & Keychain allowed** — signed in to `https://agentjack.si2infra.com` in Agent Jack desktop; clicked **Always Allow** on the macOS Keychain prompt (`AgentJack Safe Storage`) | In-app Google / email sign-in | Bot replies to a test message (`Co umíš?` / `What can you do?`) |
 
-With rows 1 and 2 the person can sign in and their Bot answers from our server. That is a complete setup for someone who does not run Bots on their own Mac.
+---
 
-## 2. A Mac that runs Local labs (Bots working on this Mac)
+## Section 2 — Local Stack, CLIs & Companion Apps (Required for Local / Edge Bots)
 
-| # | What | Requirement | Where it comes from | How to check |
-|---|---|---|---|---|
-| 3 | Node.js | 22 or newer | Existing usable Node 22+, otherwise the doctor installs a verified Node 22 LTS build from `nodejs.org` (SHA-256 checked) into `~/.agent-jack/node` | `node --version` |
-| 4 | Local lab CLIs | At least one signed-in local lab (doctor installs Codex CLI and Claude Code CLI at or above minimum floor; also auto-detects **Antigravity**, **Cursor**, **DeepSeek**, **Grok**, **OpenCode**) | Official npm packages / vendor installers | `codex --version`, `claude --version`, and sign-in checks (`codex login status`, `claude auth status`) |
-| 5 | T3 Code (Beta) | Official release at or above compatibility floor; updates itself automatically | Official unmodified app from `github.com/pingdotgg/t3code` (SHA-256 and bundle id checked) | `defaults read "/Applications/T3 Code (Beta).app/Contents/Info" CFBundleShortVersionString` and `CFBundleIdentifier` = `com.t3tools.t3code` |
-| 6 | Tentacles | Latest public release at or above the compatibility floor (never downgraded if newer) | Public repo `github.com/m-check1B/t3-code-tentacles` (installed into `~/.agent-jack/tentacles/` and linked on PATH; the desktop app also bundles its matched copy) | `tentacles --version`; `tentacles doctor` shows `T3: reachable`, `T3 authentication: valid`, and `talkTurnResult: v1` |
-| 7 | Python | 3.11 or newer | `python.org` (installed by the person) | `python3 --version` |
-| 8 | estate-guardian (classify) | Official release installed in `~/.agent-jack/venv` | Public repo `github.com/m-check1B/estate-guardian` | Doctor line `AJ-EC-00` |
-| 9 | Google Chrome | Current release (optional: only for browser extensions) | `google.com/chrome` | `ls "/Applications/Google Chrome.app"` |
+Run `doctor.sh --yes --wait 300` ([AGENTS.md](AGENTS.md)) to install and check items 5–13 automatically.
 
-One signed-in local lab (e.g. Codex or Claude Code) is enough to start; the doctor shows `WARN` for the other. Homebrew and git are not required.
+| Done | # | Component | Requirement | Source | How to verify |
+|---|---|---|---|---|---|
+| [ ] | 5 | **Node.js** | 22 or newer, writable global `bin` | Existing Node 22+, or doctor installs verified Node 22 LTS into `~/.agent-jack/node` | `node --version` (`AJ-NODE-00`) |
+| [ ] | 6 | **Shell `PATH` wired everywhere** | `~/.agent-jack/node/bin` and `~/.local/bin` on `PATH` in **both** `~/.zprofile` (GUI apps / login shells) and `~/.zshrc` (interactive Terminal windows) | Added automatically by `doctor.sh --yes` | Open a fresh Terminal: `command -v node tentacles codex claude agy` (`AJ-PATH-00`) |
+| [ ] | 7 | **T3 Code (Beta)** | Official unmodified release at or above compatibility floor (auto-updates itself) | `github.com/pingdotgg/t3code` (SHA-256 & bundle id verified) | `defaults read "/Applications/T3 Code (Beta).app/Contents/Info" CFBundleIdentifier` = `com.t3tools.t3code` (`AJ-T3-00`) |
+| [ ] | 8 | **Tentacles** | Latest public release at or above compatibility floor (never downgraded) | `github.com/m-check1B/t3-code-tentacles` (plus matched copy bundled in Agent Jack desktop) | `tentacles --version`; `tentacles doctor` shows `T3: reachable`, `T3 authentication: valid`, `talkTurnResult: v1` (`AJ-TENT-00`) |
+| [ ] | 9 | **At least one signed-in Local Lab** | Signed in and `ready` in `tentacles doctor` (Codex CLI, Claude Code CLI, **Antigravity IDE + `agy` CLI in `~/.local/bin/agy`**, Cursor, DeepSeek, Grok, or OpenCode) | Official vendor installers; for Antigravity in T3 Code, install both `Antigravity.app` and the `agy` CLI, enable Antigravity in T3 Settings → Providers, and sign in with Google | `tentacles doctor` lists lab under `Ready on this machine:`; `tentacles doctor --responds <lab>` returns `responds` |
+| [ ] | 10 | **Python** | 3.11 or newer | `python.org` or Homebrew | `python3 --version` |
+| [ ] | 11 | **estate-guardian (`classify`)** | Official release installed in `~/.agent-jack/venv` | `github.com/m-check1B/estate-guardian` | Doctor line `AJ-EC-00` |
+| [ ] | 12 | **Google Chrome** | Current release (recommended for browser control & official lab extensions) | `google.com/chrome` | `ls "/Applications/Google Chrome.app"` (`AJ-CHROME-00`) |
+| [ ] | 13 | **`si2mac` (recommended Mac companion)** | Signed & Apple-notarized native Swift menu-bar utility (auto-updates via Sparkle) for monitoring AI labs, safe cache cleanup, MCP server, and quiet Apple silicon fan control | `https://downloads.si2infra.com/si2mac/appcast.xml` (installed automatically by `doctor.sh --yes` after verifying signed bundle ID, Team `QAF65J7554` + Gatekeeper) | `ls "/Applications/si2mac.app"` (`AJ-SI2MAC-00`) |
 
-**Must not be on the Mac:** `T3 Code TPLUS`, `T3 Code (Alpha)` or any other modified T3 build. We ship no T3 fork. The doctor parks those legacy names in `~/.agent-jack/replaced-apps` when they carry a T3 bundle id, and deletes nothing. It leaves any other app of that name, and any other T3 build, alone and reports it (`AJ-T3-08`).
+**Must not be on the Mac:** `T3 Code TPLUS`, `T3 Code (Alpha)`, or any modified T3 fork. The doctor parks legacy T3 forks in `~/.agent-jack/replaced-apps` and deletes nothing.
 
-**Apps in the home folder:** When `/Applications` is not writable, the apps in rows 2 and 5 live in `~/Applications` instead (row 2 also recognizes the older filename `AgentJack.app`). An older copy in `/Applications` that this account cannot replace is left whole and reported (`AJ-T3-11`); the doctor never installs a second copy next to it.
+**Apps in `~/Applications`:** When `/Applications` is not writable, Agent Jack and T3 Code live in `~/Applications` (Agent Jack also recognizes the older filename `AgentJack.app`).
 
-## 3. Checked by hand in the Agent Jack app
+---
 
-| # | What | Done looks like |
-|---|---|---|
-| 10 | Pairing | **Settings → Computers & labs** (under **AI & Runtime**) shows this Mac as **Paired · ready** or **Connected** |
-| 11 | A Bot on Local | Pick a Local lab via `/model` (labs are listed alphabetically, starting with **Antigravity**) or Bot → gear → **Engine**, send one message, and confirm the line under the answer reads **Ran on Local · …** |
+## Section 3 — macOS Privacy & Security Permissions (ALL Levels for Full Edge Control)
 
-## 4. Good to know
+> **Agent rule:** macOS Privacy & Security (TCC) permissions **cannot and must never be bypassed** programmatically. The coding agent opens each System Settings pane for the person (using the exact `open` commands below), explains which apps to toggle **ON**, waits for the person to confirm, and never disables SIP, Gatekeeper, or the firewall.
 
-- **Automatic updates:** The Agent Jack desktop app updates itself in-app (**Settings → About & Updates** or **Agent Jack → Check for Updates…**; update channel follows the server automatically). T3 Code (Beta) updates itself too.
-- **Never downgrades:** Running `doctor.sh` on a Mac with a newer Agent Jack app, newer T3 Code (Beta), newer Tentacles, or newer lab CLIs keeps them and reports `PASS`.
-- **Local labs & tools:** Local turns use a scoped per-turn local MCP allowlist for Jack tools and granted connectors; server-only admin/destructive tools stay on Server.
-- **Hardware:** Recommended Apple silicon (M3 or newer), 16 GB RAM, 512 GB disk. Less still works; the doctor shows `WARN AJ-HW-01` or `WARN AJ-SYS-02` (Intel).
-- **Recommended Mac companion (`si2mac`):** For Macs running Local labs, we recommend [**si2mac**](https://si2people.com/en/si2mac/) ([Česky](https://si2people.com/cs/si2mac/)) — our native Swift menu-bar utility for monitoring AI lab apps/CLIs, safely cleaning build/package/Docker caches (preview + Trash Put Back), exposing an agent-safe MCP server, and quiet Apple silicon fan control.
-- **macOS vs Windows:** This checklist is for macOS. Windows 11 has its own guide in [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup).
+**Which apps need permissions below?**
+Enable every app you actually use on Edge:
+- **Core Jack stack:** `Agent Jack`, `T3 Code (Beta)`, `si2mac`, `Terminal` (or your shell app such as iTerm2/Ghostty)
+- **Your AI IDE(s) / Labs:** `Antigravity`, `Cursor`, `Visual Studio Code`, `Codex` (whichever IDE/agent controls your Mac)
+- **Browser (if using browser automation / voice / video):** `Google Chrome`
 
-## 5. How this guide stays universal
+| Done | # | macOS Permission (Privacy & Security) | What breaks if left OFF | Apps / IDEs to toggle **ON** | Command to open exact Settings pane |
+|---|---|---|---|---|---|
+| [ ] | 14 | **Accessibility** | Agents & IDEs cannot control the computer, click buttons, type text, focus windows, or drive UI workflows | `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), `Terminal`, `si2mac` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"` |
+| [ ] | 15 | **Screen & System Audio Recording** | Agents & IDEs cannot take screenshots, read window titles, or visually inspect apps & browsers | `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), `Terminal`, `Google Chrome` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"` |
+| [ ] | 16 | **Full Disk Access** | Agents hit `Operation not permitted` reading project folders, Mail/Thunderbird/Safari/app state, or system diagnostics | `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), `Terminal`, `si2mac` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"` |
+| [ ] | 17 | **Files & Folders** | Repeated macOS popups or failures touching Desktop, Documents, Downloads, or Network Volumes | Allow Desktop, Documents, Downloads, and Network Volumes for `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), `Terminal` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders"` |
+| [ ] | 18 | **Automation** | Agents cannot control other apps via AppleScript/macOS scripting (System Events, Finder, Chrome, Safari, Mail/Thunderbird, Calendar, Notes, Terminal) | Expand each of `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), and `Terminal` and toggle target apps **ON** | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"` |
+| [ ] | 19 | **Microphone** | Live voice chat, voice commands, and speech-to-text fail or record silence | `Agent Jack`, `Antigravity` (or active AI IDE), `Google Chrome` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"` |
+| [ ] | 20 | **Camera** | Camera capture / video input in Agent Jack, Chrome, or AI IDEs fails | `Agent Jack`, `Antigravity` (or active AI IDE), `Google Chrome` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera"` |
+| [ ] | 21 | **Local Network** | Agent Jack, T3 Code loopback/LAN bridges, local MCP servers, or ZeroTier/Tailscale peers fail to connect | `Agent Jack`, `T3 Code (Beta)`, `Antigravity` (or active AI IDE), `si2mac`, `Google Chrome`, `Terminal` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_LocalNetwork"` |
+| [ ] | 22 | **Developer Tools & App Management** | Local CLIs, toolchains, or self-updating companion apps get blocked or slowed down by macOS checks | `Terminal`, `Antigravity` (or active AI IDE), `T3 Code (Beta)`, `Agent Jack` | `open "x-apple.systempreferences:com.apple.preference.security?Privacy_DevTools"` |
+| [ ] | 23 | **Restart apps after granting permissions** | macOS does not apply new Screen Recording / Full Disk Access / Accessibility grants to already-running processes | Quit & reopen any app whose permission was just toggled ON | Reopen `Agent Jack`, `T3 Code (Beta)`, and `Antigravity` / IDE |
 
-This repository holds **only compatibility floors and verified bootstrap checksums** (`agent-jack/stack-lock/versions.env` and `stack.lock.json`) — never per-release Agent Jack or Tentacles patch pins in prose. Live release versions come from `https://agentjack.si2infra.com/health/ready`, latest Tentacles tags resolve from `github.com/m-check1B/t3-code-tentacles`, and CI checks enforce that no release-specific numbers creep back into the guides.
+> **Tip for macOS dialogs:** Some permissions (like **Automation**, **Microphone**, and **Camera**) only add an app to the list the first time that app requests them. When macOS pops up *"… would like to access/control …"*, click **Allow**.
+
+---
+
+## Section 4 — In-App Pairing, Edge Routing & End-to-End Sign-Off
+
+Every item below must pass before declaring a Mac **100% Edge-ready**.
+
+| Done | # | Check | Done looks like |
+|---|---|---|---|
+| [ ] | 24 | **Mac paired in Agent Jack** | **Settings → Computers & labs** (under **AI & Runtime**) shows this Mac as **Paired · ready** or **Connected** (`AJ-PAIR-00`), with execution policy set to **Ask** or **Always** |
+| [ ] | 25 | **Local labs live & responding** | `tentacles doctor --responds <lab>` prints `responds` (e.g. `antigravity`, `codex`, or `claudeAgent`) |
+| [ ] | 26 | **`/model` shows Local labs** | Typing `/model` in Talk lists **Local** labs alphabetically (starting with **Antigravity**) alongside allowed **Server** models |
+| [ ] | 27 | **Real Local turn succeeds** | Pick a `Local · …` lab/model via `/model` (or Bot → gear → **Engine**), send one message, and verify the footer under the reply reads **Ran on Local · …** (`AJ-LOCAL-00`) |
+| [ ] | 28 | **Computer, screenshot, app & audio smoke check** | Ask your Local Bot (or IDE) to capture a test screenshot, inspect an open app window, and test mic/voice input in Agent Jack — zero macOS permission errors |
+
+---
+
+## Section 5 — Good to Know & How This Paper Stays Universal
+
+- **Automatic updates:** Agent Jack desktop updates itself in-app (**Settings → About & Updates** or **Agent Jack → Check for Updates…**). T3 Code (Beta) and `si2mac` update themselves too.
+- **Never downgrades:** Re-running `doctor.sh` on an up-to-date Mac leaves newer versions untouched and reports `PASS`.
+- **Scoped Local MCP tools:** Local turns run with a scoped per-turn local MCP allowlist for Jack tools and granted connectors; server-only admin tools remain on Server.
+- **Recommended Mac companion (`si2mac`):** [**si2mac**](https://si2people.com/en/si2mac/) ([Česky](https://si2people.com/cs/si2mac/)) monitors AI labs, cleans dev/agent caches safely (preview + Trash Put Back), exposes an agent-safe MCP server, and provides quiet Apple silicon fan control.
+- **macOS vs Windows:** This paper covers macOS. Windows 11 has its own guide in [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup).
+- **Universal contract:** This repository holds only compatibility floors and verified bootstrap checksums (`agent-jack/stack-lock/versions.env` and `stack.lock.json`) — never per-release patch numbers or commit SHAs in public prose. Automated CI checks enforce this on every change.
