@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "revision": 13,
-  "updated": "2026-11-29",
+  "revision": 18,
+  "updated": "2026-12-04",
   "ticket": "KRA-10869",
   "doc": "agent-jack-3 docs/LOCAL-STACK.md",
-  "changeSet": "Make onboarding release-universal: onboarding no longer holds a per-release lock copy or hardcoded desktop version; doctor.sh resolves live /health/ready and latest Tentacles tags automatically",
+  "changeSet": "Tentacles v0.5.0-jack.35 (ChatGPT.app codex-cli/bin/codex support, actionable Cursor SDK sign-in hint) + official T3 Code v0.1.13 (testedThrough 0.1.13); onboarding stays release-universal",
   "tentacles": {
     "repo": "https://github.com/m-check1B/t3-code-tentacles",
     "minimum": "0.5.0-jack.16",
-    "tag": "v0.5.0-jack.27",
-    "version": "0.5.0-jack.27",
-    "commit": "e3805e97df97edfc43875e7f41ac602b22019b5d",
+    "tag": "v0.5.0-jack.35",
+    "version": "0.5.0-jack.35",
+    "commit": "85bd561d7aeee4618ec82b4cc2a5f340e420061f",
     "t3Contract": "talkTurnResult/v1"
   },
   "t3": {
     "publisherRepo": "https://github.com/pingdotgg/t3code",
-    "tag": "v0.1.11",
+    "tag": "v0.1.13",
     "minimum": "0.1.8",
-    "testedThrough": "0.1.11"
+    "testedThrough": "0.1.13"
   },
   "agentJackSetup": {
     "tag": "v1.1.4",
