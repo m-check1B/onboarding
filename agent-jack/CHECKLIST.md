@@ -6,7 +6,7 @@
 
 - **Web sign-in:** `https://agentjack.si2infra.com/sign-in`
 - **Current live server & desktop release:** `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`)
-- **Latest signed macOS desktop installer:** `https://agentjack.si2infra.com/downloads` (signed in)
+- **Latest desktop installers (macOS signed & notarized, Windows, Linux AppImage / `.deb`):** `https://agentjack.si2infra.com/downloads` (signed in)
 - **Latest compatible Tentacles release:** resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (compatibility floors live in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor)
 
 Agent Jack, T3 Code (Beta), Tentacles, and your AI IDEs/CLIs are separate components from their own official sources. The **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) installs and verifies the software stack in one run and never downgrades anything already current or newer.
@@ -92,11 +92,12 @@ Every item below must pass before declaring a Mac **100% Edge-ready**.
 
 | Done | # | Check | Done looks like |
 |---|---|---|---|
-| [ ] | 25 | **Mac paired in Agent Jack** | **Settings → Computers & labs** (under **AI & Runtime**) shows this Mac as **Paired · ready** or **Connected** (`AJ-PAIR-00`), with execution policy set to **Ask** or **Always** |
+| [ ] | 25 | **Computer paired in Agent Jack** | **Settings → Computers & labs** (under **AI & Runtime**) distinguishes **Local** (your subscription) vs **Server** (BYOK / cloud), shows this computer as **Paired · ready** or **Connected** (`AJ-PAIR-00`), and lists each Local lab once with an honest status (**Ready** only when signed in & runnable) and inline **Check details** |
 | [ ] | 26 | **Local labs live & responding** | `tentacles doctor --responds <lab>` prints `responds` (e.g. `antigravity`, `codex`, or `claudeAgent`) |
 | [ ] | 27 | **`/model` shows Local labs** | Typing `/model` in Talk lists **Local** labs alphabetically (starting with **Antigravity**) alongside allowed **Server** models |
-| [ ] | 28 | **Real Local turn succeeds** | Pick a `Local · …` lab/model via `/model` (or Bot → gear → **Engine**), send one message, and verify the footer under the reply reads **Ran on Local · …** (`AJ-LOCAL-00`) |
+| [ ] | 28 | **Real Local turn & `/new` recovery** | Pick a `Local · …` lab/model via `/model` (or Bot → gear → **Engine**), send one message, and verify the footer under the reply reads **Ran on Local · …** (`AJ-LOCAL-00`); `/new` cleanly starts a fresh session without losing chat history or memory |
 | [ ] | 29 | **Computer, screenshot, app & audio smoke check** | Ask your Local Bot (or IDE) to capture a test screenshot, inspect an open app window, and test mic/voice input in Agent Jack — zero macOS permission errors |
+| [ ] | 30 | **Optional: External MCP (`seat_memory`), custom HTTPS MCP & Google Drive** | External MCP clients (Antigravity, Claude Code, Codex, Cursor, OpenCode) connect to `https://agentjack.si2infra.com/mcp` via a **Seat memory** credential in **Settings → Agent clients**; custom HTTPS MCP servers work in Settings; **Google Drive** (`drive.file` scope) is available under Plugins |
 
 ---
 
@@ -106,5 +107,5 @@ Every item below must pass before declaring a Mac **100% Edge-ready**.
 - **Never downgrades:** Re-running `doctor.sh` on an up-to-date Mac leaves newer versions untouched and reports `PASS`.
 - **Scoped Local MCP tools:** Local turns run with a scoped per-turn local MCP allowlist for Jack tools and granted connectors; server-only admin tools remain on Server.
 - **Recommended Mac companions (`si2mac` & `CodexBar`):** [**si2mac**](https://si2people.com/en/si2mac/) ([Česky](https://si2people.com/cs/si2mac/)) monitors AI labs, cleans dev/agent caches safely (preview + Trash Put Back), exposes an agent-safe MCP server, and provides quiet Apple silicon fan control. [**CodexBar**](https://codexbar.app/) (`brew install --cask codexbar`) sits in the macOS menu bar and tracks live AI coding usage and remaining limits across Codex, Claude, Gemini / Antigravity, and other labs — very useful for every Mac user.
-- **macOS vs Windows:** This paper covers macOS. Windows 11 has its own guide in [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup).
+- **macOS, Windows & Linux:** This checklist focuses on macOS permissions and `doctor.sh`. Windows 11 has its dedicated setup repo in [agent-jack-setup](https://github.com/m-check1B/agent-jack-setup), and desktop installers for macOS, Windows, and Linux (`AppImage` / `.deb`) live at `https://agentjack.si2infra.com/downloads`.
 - **Universal contract:** This repository holds only compatibility floors and verified bootstrap checksums (`agent-jack/stack-lock/versions.env` and `stack.lock.json`) — never per-release patch numbers or commit SHAs in public prose. Automated CI checks enforce this on every change.
