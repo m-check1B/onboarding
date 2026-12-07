@@ -1,0 +1,24 @@
+# Getting started
+
+> The first steps after you sign in: the Welcome to Jack guide, your Main Bot, your own key, pairing your Mac, and where help is.
+
+These are the first steps after you sign in. Each one also has its own Help page.
+
+## How do I get started?
+1. **Sign in** with Google or with email. Hosted Jack is by invitation; see Signing in.
+2. **Open Welcome to Jack.** When this instance has the guide, it is pinned at the top of your Bot list. It asks four short questions; you can skip any of them.
+3. **Choose your Main Bot.** In the Bot list, select **Choose Main Bot**. See Bots and groups.
+4. **Add your own key** in **Settings › Engine**.
+5. **Pair this Mac** from the Agent Jack desktop app, so agents can use its labs. See Computers & labs.
+
+The guide keeps a checklist of these steps. You can also follow it in **Settings › Onboarding**.
+
+## How do I hide or bring back the guide?
+Hide **Welcome to Jack** like any other Bot. **Settings › Onboarding** then says **Guide done** with **Reopen guide**, and **Settings › Help** has **Restore guide**.
+
+## Settings › Onboarding says No guide here
+_Matching UI messages:_ `No guide here. This instance has not turned one on yet.`; `No guide is installed in this instance yet.`
+
+This Jack has not turned on the guide. You can still set up without it: select **Add your own key: Engine** or **Pair this computer**, then follow the steps above.
+
+If the guide stops with **This step is no longer available here**, select **Reload guide**. If it says **The guide did not load**, select **Try again**.
