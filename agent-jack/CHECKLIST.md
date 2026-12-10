@@ -1,15 +1,18 @@
 # Agent Jack — All-in-One Local & Edge Readiness Checklist (macOS)
 
-> **Who this paper is for:** Both **the person at this Mac** and **their coding agent** (Antigravity, Claude Code, Codex, Cursor, or any other AI IDE). Follow top-to-bottom until every box is checked.
+> **Who this paper is for:**
+> - **Newcomers / Non-Developers:** You only need **Section 1** (install Agent Jack from `/downloads`, sign in) plus **Section 4** (**Connect this computer**) — Agent Jack already bundles both **Tentacles** and the stock **T3 runtime** on Apple silicon macOS, Windows, and Linux with zero Terminal steps.
+> - **Developers, Power Users & Intel Macs:** Follow top-to-bottom for the full granular CLI / standalone `T3 Code (Beta).app` / Edge permissions workbench. Installing Agent Jack never overwrites an existing developer setup (running external `T3 Code (Beta).app`, Node, PATH, `~/.t3`, or manual CLIs are preserved and reused).
 >
 > **Release-universal:** Exact patch numbers and commit hashes are never hardcoded here, so this paper stays accurate across every Agent Jack and Tentacles release.
 
 - **Web sign-in:** `https://agentjack.si2infra.com/sign-in`
 - **Current live server & desktop release:** `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`)
 - **Latest desktop installers (macOS signed & notarized, Windows, Linux AppImage / `.deb`):** `https://agentjack.si2infra.com/downloads` (signed in)
-- **Latest compatible Tentacles release:** resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (compatibility floors live in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor)
+- **Recommended AI providers & plan sizing:** [AI-PROVIDERS.md](AI-PROVIDERS.md)
+- **Latest compatible Tentacles release:** bundled inside Agent Jack Desktop and resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (compatibility floors live in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor)
 
-Agent Jack, T3 Code (Beta), Tentacles, and your AI IDEs/CLIs are separate components from their own official sources. The **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) installs and verifies the software stack in one run and never downgrades anything already current or newer.
+On Apple silicon macOS, Windows, and Linux, Agent Jack Desktop ships bundled Tentacles and the stock T3 runtime out of the box (and automatically reuses an already-running external `T3 Code (Beta).app` without conflict). For developers who want the standalone CLI/T3 workbench — or on Intel Macs — the **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) installs and verifies the full stack in one run and never downgrades anything already current or newer.
 
 ---
 
