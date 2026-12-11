@@ -16,6 +16,7 @@ Every template here contains **only portable configuration** (name, domain, inst
 | [`sales-and-outreach-manager.json`](sales-and-outreach-manager.json) | **Sales & Outreach Manager** | Lead research, follow-up prep, outreach drafts, pipeline hygiene (always asks before sending) | `browser` |
 | [`content-and-marketing-strategist.json`](content-and-marketing-strategist.json) | **Content & Marketing Strategist** | Founder articles (X / LinkedIn), campaign briefs, landing copy, pre-publish fact checks | `browser` |
 | [`software-engineer.json`](software-engineer.json) | **Software Engineer** | Codebase exploration, minimal root-cause fixes, tests, and honest verification (great on Local labs) | `browser` |
+| [`memory-guy.json`](memory-guy.json) | **Memory Guy** | 4-tier memory curation (T0–T3), cross-Bot recall audits, deduplication, and Company Brain fact proposals | `none` (uses built-in Jack memory & Talk tools) |
 
 ---
 

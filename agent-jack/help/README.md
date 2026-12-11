@@ -25,7 +25,7 @@ Always-current troubleshooting and usage guides for **Agent Jack** — written f
 | Signing in and staying signed in | [sign-in.md](sign-in.md) | How to sign in to Jack, why you are sometimes asked again, and what the desktop app does after sleep. |
 | Talking to a Bot | [talk.md](talk.md) | Start your first Talk, give a Bot your files, update its profile from a handout, and understand failed or repeated messages. |
 | Teach a task | [teach.md](teach.md) | Show Jack a task once on the guest computer, review the steps, and save them as a draft skill. |
-| Teams | [teams.md](teams.md) | Switch the sidebar between Teams, file a Talk under a Team, use subteams, and see what a Team does and does not keep apart. |
+| Teams | [teams.md](teams.md) | Organize Bots by Team in the sidebar, switch views, use subteams, and understand how Team walls isolate Talks, tools, and memory. |
 | Tentacles (labs on your computer) | [tentacles.md](tentacles.md) | Tentacles runs the labs on your paired computer, so a Bot can do longer work there, such as coding, and report its status back into Talk. |
 | Updates | [updates.md](updates.md) | Check for a new Jack version, choose the update channel, and install a Desktop update. |
 | Live voice | [voice.md](voice.md) | Talk to a Bot out loud with the mic button in the composer, and why the mic can be off. |
