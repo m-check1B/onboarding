@@ -13,6 +13,13 @@ These are the first steps after you sign in. Each one also has its own Help page
 
 The guide keeps a checklist of these steps. You can also follow it in **Settings › Onboarding**.
 
+## Local computer vs. Server fallback
+Paired **Local** labs run directly on your Mac or PC, so they only work while that computer is awake, online, and running the Agent Jack desktop app. On macOS, **KeepingYouAwake** keeps an open Mac awake, but it cannot run anything once you close a laptop lid or shut the machine down.
+
+If a Bot is pinned to a Local engine with **no fallback**, scheduled routines (such as a 08:00 morning briefing) and replies from iOS or the web fail with **Configured Local computer is unavailable** whenever your computer is closed or offline.
+
+To keep Bots working while you are away from your desk, add your own OpenRouter key in **Settings › Engine** and set a **Server fallback** in the Bot's settings (or leave automatic routing on).
+
 ## How do I hide or bring back the guide?
 Hide **Welcome to Jack** like any other Bot. **Settings › Onboarding** then says **Guide done** with **Reopen guide**, and **Settings › Help** has **Restore guide**.
 

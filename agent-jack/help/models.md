@@ -15,7 +15,7 @@ Open the Bot's settings (the gear in its Talk) and describe what you prefer in *
 If this seat does not have route control, the operator sets each Bot's route and it cannot be changed. Settings then shows the read-only route line, for example **Default engine**.
 
 ## Consent: when is the fallback used?
-A fallback is used only when the primary cannot start: it is not ready, the engine could not start, the route was refused before execution, or the Local computer is offline. A timeout or an exit after the process started is not retried, because tools may already have run. Sign-in, policy, and consent failures are not retried. The next message starts on the primary again, unless you select **Retry on {model}**.
+A fallback is used only when the primary cannot start: it is not ready, the engine could not start, the route was refused before execution, or the Local computer is offline. Setting a Server fallback on a Local-pinned Bot is especially important for scheduled routines and mobile/web use, so they still run when your laptop lid is closed or offline. A timeout or an exit after the process started is not retried, because tools may already have run. Sign-in, policy, and consent failures are not retried. The next message starts on the primary again, unless you select **Retry on {model}**.
 
 Live voice works with Grok Bots for now; **Dictate** works with any Bot.
 
