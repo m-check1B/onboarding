@@ -35,3 +35,18 @@ This message reached Jack, but the Bot could not answer it, for example because 
 _Matching UI messages:_ `This message is already on its way. Jack sends it once.`
 
 You sent the same text again while the first one was still waiting or being answered. Jack does not queue a second copy; it sends the message once. Messages with attachments are never merged.
+
+## Talk slash commands
+Type `/` to browse commands. **Tab** completes without running, **Enter** runs a selected command, and **Escape** closes the picker.
+
+- `/new` (`/reset`, `/clear`) — Start a fresh session; history and memory stay.
+- `/stop` — Interrupt the running turn (and active members in a Group Talk).
+- `/retry` — Re-run the last user message in this session.
+- `/model` (`/lab`) — Open the lab/model/effort/speed selector, or run `/model <name> [effort] [--speed standard|fast]`.
+- `/status` — Show Bot status, route, skills, and approvals in Cards.
+- `/skills` — Browse Bot and Library skills.
+- `/skill new` / `/skill edit <slug>` — Create or edit a skill in Canvas (use `/skill:<slug>` on name conflicts).
+- `/computer` (`/sandbox`) — Open Jack's Computer card.
+- `/routines`, `/canvas` — Open routines or Canvas.
+- `/settings [tab]` — Open Settings (`general`, `engine`, `computer`, `keys`, `memory`, `voice`, `team`, `seat`, `updates`, `feedback`).
+- `/help [question]` (`/commands`) — Show commands and Help. Group Talks support `/help`, `/settings`, `/stop`.

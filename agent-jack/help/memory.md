@@ -29,10 +29,10 @@ Keep the fact in a marked **Remember:** line and try again after memory is avail
 ## What do the memory cards mean?
 _Matching UI messages:_ `Memory tool missing. No remembered fact.`; `{Label} is unavailable. No remembered fact.`
 
-- **Remembered**: your fact was saved to this Bot's memory. Talk does not repeat it back. **Copy details** copies the ids support may ask for.
-- **Recalled**: saved facts matched this request.
-- **GBrain · queried**: company knowledge was searched.
-- **Company fact · saved**: a cited company fact was stored.
+- **Remembered**: your fact was saved to this Bot's Agent Brain. Talk does not repeat it back. **Copy details** copies the ids support may ask for.
+- **Recalled**: saved facts from Agent Brain matched this request.
+- **Central Brain · searched**: shared company knowledge was searched.
+- **Company fact · saved**: a cited fact was stored in Central Brain.
 - **missing** or **unavailable**: that memory is not connected. Nothing was remembered, and Jack does not invent a memory.
 
 ## Can recalled memory change what a Bot is allowed to do?
