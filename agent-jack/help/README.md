@@ -10,6 +10,7 @@ Always-current troubleshooting and usage guides for **Agent Jack** — written f
 | Topic | Guide | Summary |
 | --- | --- | --- |
 | Bots and groups | [bots.md](bots.md) | Create a Bot, choose your Main Bot, reuse exported templates, start a group Talk, and pin, hide, duplicate or delete a Bot. |
+| Canvas | [canvas.md](canvas.md) | The side panel that shows a Bot's files, interactive HTML guides, SVG diagrams and live previews beside the Talk. |
 | Jack's Computer | [computer.md](computer.md) | Your Bots work on one isolated guest computer that you can watch and, when needed, take control of. |
 | Connectors (Gmail, Calendar, ClickUp and others) | [connectors.md](connectors.md) | Connect your accounts so Bots can read them inside Talk, and choose which account a request uses. |
 | Friend seats | [friend-seats.md](friend-seats.md) | What a friend seat can and cannot do, the daily limit, and how the operator adds or removes a friend. |
