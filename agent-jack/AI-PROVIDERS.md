@@ -20,6 +20,10 @@ Always run **at least 2 different AI providers** side by side. Each vendor has d
 
 - **Strongest pair right now:** **Google (Antigravity) × Anthropic (Claude Code)**.
 
+### Recommended Quota & Usage Companion — CodexBar
+
+When running 2+ AI providers side by side on macOS 14+, include [**CodexBar**](https://codexbar.app/) (`brew install --cask codexbar`) as part of your recommended Agent Jack Mac stack. It lives in your macOS menu bar and tracks live usage and remaining session/weekly plan limits across Codex, Claude, Gemini / Antigravity, and other providers in one glance so you can switch models before hitting a cap.
+
 ### Plan Budgets & Practical Output Equivalents (Computer Work)
 
 | Monthly Plan Tier | Practical Capacity / Output Equivalent |
@@ -49,6 +53,10 @@ Always run **at least 2 different AI providers** side by side. Each vendor has d
 Vždy je dobré mít **alespoň 2 různé dodavatele** — doplňují se ve svých silných a slabých stránkách a chrání vás před výkyvy i limity jednoho vendora.
 
 - **Nejsilnější dvojice v tuhle chvíli:** **Google (Antigravity) × Anthropic (Claude Code)**.
+
+### Doporučený nástroj pro hlídání limitů — CodexBar
+
+Když na Macu (macOS 14+) používáte 2 a více AI dodavatelů současně, zařaďte do doporučeného stacku aplikaci [**CodexBar**](https://codexbar.app/) (`brew install --cask codexbar`). V horní liště macOS přehledně zobrazuje živé čerpání a zbývající kvóty napříč Codex, Claude, Gemini / Antigravity i dalšími laby, takže víte včas, kdy přepnout na druhého dodavatele.
 
 ### Kolik plánů / rozpočtu potřebujete (práce na počítači)
 

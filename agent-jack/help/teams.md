@@ -7,10 +7,10 @@ A Team groups Bots and Talks in the sidebar and acts as a security wall inside y
 ## How do I switch Team?
 Once you have a Team, the switcher sits at the top of the Bot list. Select it to pick a view or create a new Team:
 
-- **Company**: Bots on no Team, plus your Main Bot and Today.
+- **Company**: Bots on no Team, plus Today.
 - **A Team name**: only that Team's Bots and Talks. Subteams are indented under their Team and have their own view.
 - **All**: every Bot and Talk, grouped cleanly under collapsible Team headers so large rosters stay scannable.
-- **Unassigned**: Bots, groups and Talks not filed under any Team, plus your Main Bot and Today.
+- **Unassigned**: Bots, groups and Talks not filed under any Team, plus Today.
 
 **Needs attention**, under the switcher, shows everything waiting and switches to All. With more than 7 entries, type in **Find a Team**. Switching Team reopens the last Talk you had open in it.
 
@@ -29,5 +29,5 @@ A parent Team's view shows only its own Bots and Talks, not its subteams'. A sub
 ## Consent: what does a Team keep apart?
 - **Tools and connectors**: a Team's **Tools** cap what its Talks and roster Bots may use. Each Bot still uses only its own.
 - **Talks**: a Team Bot cannot list, read, or message a sibling Team's Talks. When Team walls are enforced, reach flows downward only (a parent Team sees its subteams, never the reverse) and Bot-started handoffs carry the sender's wall.
-- **Memory**: a Team's **Memory** stays inside that Team. Company Brain sources claimed by a Team and Team-scoped facts stay walled to that Team and your owner-started Main Bot.
+- **Memory**: a Team's **Memory** stays inside that Team. Company Brain sources claimed by a Team and Team-scoped facts stay walled to that Team.
 - **Switcher**: the sidebar switcher only changes what you view; enforcement runs on the server.

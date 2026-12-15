@@ -54,7 +54,7 @@ Run `doctor.sh --yes --wait 300` ([AGENTS.md](AGENTS.md)) to install and check i
 | [ ] | 11 | **estate-guardian (`classify`)** | Official release installed in `~/.agent-jack/venv` | `github.com/m-check1B/estate-guardian` | Doctor line `AJ-EC-00` |
 | [ ] | 12 | **Google Chrome** | Current release (recommended for browser control & official lab extensions) | `google.com/chrome` | `ls "/Applications/Google Chrome.app"` (`AJ-CHROME-00`) |
 | [ ] | 13 | **`si2mac` (recommended Mac companion)** | Signed & Apple-notarized native Swift menu-bar utility (auto-updates via Sparkle) for monitoring AI labs, safe cache cleanup, MCP server, and quiet Apple silicon fan control | `https://downloads.si2infra.com/si2mac/appcast.xml` (installed automatically by `doctor.sh --yes` after verifying signed bundle ID, Team `QAF65J7554` + Gatekeeper) | `ls "/Applications/si2mac.app"` (`AJ-SI2MAC-00`) |
-| [ ] | 14 | **`CodexBar` (recommended menu-bar companion)** | macOS 14+ menu-bar app showing live AI coding usage and remaining limits across Codex, Claude, Gemini / Antigravity, and other providers | `https://codexbar.app/` or `brew install --cask codexbar` (ask Agent Jack or your AI IDE to install it) | `ls "/Applications/CodexBar.app"` |
+| [ ] | 14 | **`CodexBar` (recommended Mac stack)** | macOS 14+ menu-bar app showing live AI coding usage and remaining limits across Codex, Claude, Gemini / Antigravity, and other providers | `https://codexbar.app/` or `brew install --cask codexbar` (ask Agent Jack or your AI IDE to install it) | `ls "/Applications/CodexBar.app"` (`AJ-CODEXBAR-00`) |
 
 **Must not be on the Mac:** `T3 Code TPLUS`, `T3 Code (Alpha)`, or any modified T3 fork. The doctor parks legacy T3 forks in `~/.agent-jack/replaced-apps` and deletes nothing.
 

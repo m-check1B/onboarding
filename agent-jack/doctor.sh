@@ -9,13 +9,14 @@
 set -u
 umask 022
 
-DOCTOR_VERSION=2026.12.02.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
+DOCTOR_VERSION=2026.12.14.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
 JACK_HOST=agentjack.si2infra.com  # the one place the Agent Jack host is named
 DOCTOR_BASE=https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack   # the doctor, the lock and the pins copy
 JACK_BUNDLE_ID=com.verduona.agentjack
 JACK_TEAM_ID=QAF65J7554           # Apple Developer ID Team
 SI2MAC_APPCAST=https://downloads.si2infra.com/si2mac/appcast.xml
 SI2MAC_BUNDLE_ID=com.verduona.si2mac
+CODEXBAR_BUNDLE_ID=com.steipete.codexbar
 # fixed, never read from a download: the pins may only agree with them (B3 P2-1)
 T3_APP_NAME="T3 Code (Beta)"; T3_ID=com.t3tools.t3code
 T3_LEGACY="T3 Code TPLUS|T3 Code (Alpha)"; T3_LEGACY_IDS=" com.t3tools.t3code com.verduona.t3code-tplus "   # only these move aside
@@ -91,6 +92,7 @@ AJ-JACK-06|The Agent Jack app could not be put in place; any copy you had is unc
 AJ-JACK-07|The new Agent Jack app could not be put in place and the previous copy could not be moved back; it is kept, hidden, where the line says.|Quit Agent Jack (⌘Q), then run the doctor again: it puts the previous copy back first.|Novou aplikaci Agent Jack nešlo umístit a předchozí kopii nešlo vrátit zpět; je uschovaná skrytě tam, kde uvádí řádek.|Ukončete Agent Jack (⌘Q) a spusťte doctor znovu: nejdřív vrátí předchozí kopii na místo.
 AJ-CHROME-01|Google Chrome is not installed; you only need it for the optional browser extensions.|If you want them, install Chrome from https://www.google.com/chrome yourself.|Google Chrome není nainstalovaný; potřebujete ho jen pro volitelná rozšíření prohlížeče.|Pokud je chcete, nainstalujte si Chrome sami z https://www.google.com/chrome.
 AJ-SI2MAC-01|si2mac (optional Mac companion for monitoring AI labs, safe cache cleanup and quiet fan control) is not installed.|Run the doctor with --yes to install the signed, Apple-notarized si2mac app automatically, or visit https://si2people.com/en/si2mac/.|si2mac (volitelný pomocník pro Mac na sledování AI labů, bezpečný úklid cache a tiché řízení ventilátoru) není nainstalovaný.|Spusťte doctor s --yes pro automatickou instalaci podepsané a Applem notářsky ověřené aplikace si2mac, nebo navštivte https://si2people.com/cs/si2mac/.
+AJ-CODEXBAR-01|CodexBar (recommended Mac stack companion for tracking live AI usage and remaining plan limits in the menu bar) is not installed.|Install CodexBar from https://codexbar.app/ or run `brew install --cask codexbar`.|CodexBar (doporučený pomocník v horní liště Macu pro sledování živého využití a zbývajících limitů AI plánů) není nainstalovaný.|Nainstalujte CodexBar z https://codexbar.app/ nebo příkazem `brew install --cask codexbar`.
 AJ-SETUP-01|An older setup folder (~/Developer/agent-jack-setup) could not be updated; the doctor does not need it.|Nothing to do; you may delete that folder yourself.|Starší složku nastavení (~/Developer/agent-jack-setup) nešlo aktualizovat; doctor ji nepotřebuje.|Není potřeba nic dělat; složku můžete sami smazat.
 AJ-PAIR-00|Pairing is checked in the Agent Jack app, not by the doctor.|In Agent Jack: Settings → Computers & labs → Connect this computer / Pair this Mac, and confirm the prompt yourself.|Spárování se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: Nastavení → Computers & labs → Připojit tento počítač / Pair this Mac a výzvu potvrďte sami.
 AJ-LOCAL-00|A Bot on this Mac is checked in the Agent Jack app, not by the doctor.|In Agent Jack: type /model in Talk (or Bot → gear → Engine) to pick a Local lab, then send one message.|Bot na tomto Macu se kontroluje v aplikaci Agent Jack, ne doctorem.|V Agent Jackovi: napište v Talku /model (nebo Bot → ozubené kolečko → Engine), vyberte Local lab a pošlete jednu zprávu.
@@ -604,6 +606,14 @@ elif bad="$(needs "$OS_OK" "$NET_OK" "$DISK_OK" "$PINS_OK")"; then
   fi
 else
   skip "$bad" si2mac
+fi
+
+# ---------- 14c CodexBar (recommended Mac stack companion for AI usage & quota limits) ----------
+CBAPP="$(app_path 'CodexBar')"
+if [ -n "$CBAPP" ] && [ "$(plist_id "$CBAPP")" = "$CODEXBAR_BUNDLE_ID" ]; then
+  rec PASS AJ-CODEXBAR-00 codexbar "$(plist_ver "$CBAPP")"
+else
+  rec WARN AJ-CODEXBAR-01 codexbar "missing (recommended stack)"
 fi
 
 # ---------- 15 an older setup folder (KRA-10942): fetch tags, move to the lock's tag; never a second clone ----------

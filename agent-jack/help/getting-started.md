@@ -1,15 +1,14 @@
 # Getting started
 
-> The first steps after you sign in: the Welcome to Jack guide, your Main Bot, your own key, pairing your Mac, and where help is.
+> The first steps after you sign in: the Welcome to Jack guide, your own key, pairing your Mac, and where help is.
 
 These are the first steps after you sign in. Each one also has its own Help page.
 
 ## How do I get started?
 1. **Sign in** with Google or with email. Hosted Jack is by invitation; see Signing in.
 2. **Open Welcome to Jack.** When this instance has the guide, it is pinned at the top of your Bot list. It asks four short questions; you can skip any of them.
-3. **Choose your Main Bot.** In the Bot list, select **Choose Main Bot**. See Bots and groups.
-4. **Add your own key** in **Settings › Engine**.
-5. **Pair this Mac** from the Agent Jack desktop app, so agents can use its labs. See Computers & labs.
+3. **Add your own key** in **Settings › Engine**.
+4. **Pair this Mac** from the Agent Jack desktop app, so agents can use its labs. See Computers & labs.
 
 The guide keeps a checklist of these steps. You can also follow it in **Settings › Onboarding**.
 
