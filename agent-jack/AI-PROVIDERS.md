@@ -11,7 +11,7 @@
 1. **#1 Recommended — Google (via Antigravity):** Our top recommendation right now with Google's current model lineup available through **Antigravity**.
 2. **#2 — Anthropic (via Claude Code):** Strong second choice through **Claude Code**.
 3. **#3 — OpenAI:** Third place; currently struggling compared to the top two.
-4. **Best Open-Source Option — OpenCode (`Go` and `Go Pro` plans):** Best choice when you want open-source / open-weight models.
+4. **Best Open-Source Option — OpenCode (`Go` and `Go Pro` plans) + Local Models:** Best choice when you want open-source / open-weight models. Every Agent Jack tier also runs **local models out of the box** (Ollama, LM Studio, Apple Silicon MLX, `llama.cpp`) at zero per-token cost via `Local · OpenCode` — ideal for private notes, offline work, and high-frequency routines alongside your cloud frontier labs. See [LOCAL-MODELS.md](LOCAL-MODELS.md).
 5. **Not Recommended at All — Microsoft Copilot:** We do not recommend Microsoft Copilot at all.
 
 ### Use at Least Two Different Providers
@@ -45,7 +45,7 @@ When running 2+ AI providers side by side on macOS 14+, include [**CodexBar**](h
 1. **#1 Doporučený dodavatel — Google (přes Antigravity):** V tuhle chvíli naše jasná jednička se svojí řadou modelů dostupnou přes **Antigravity**.
 2. **#2 — Anthropic (přes Claude Code):** Silná dvojka přes **Claude Code**.
 3. **#3 — OpenAI:** Až třetí volba; OpenAI je momentálně v problémech.
-4. **Nejlepší pro open-source modely — OpenCode (plány `Go` a `Go Pro`):** Nejlepší cesta pro open-source modely.
+4. **Nejlepší pro open-source a lokální modely — OpenCode (plány `Go` a `Go Pro`) + vlastní lokální modely:** Nejlepší cesta pro open-source modely. Každý tarif Agent Jacka navíc umí provozovat **lokální open-weight modely rovnou z krabice** (Ollama, LM Studio, Apple Silicon MLX, `llama.cpp`) za nulovou cenu za tokeny přes `Local · OpenCode` — skvělé pro soukromá data, offline práci a časté rutiny vedle cloudových frontier labů. Viz [LOCAL-MODELS.md](LOCAL-MODELS.md).
 5. **Microsoft Copilot:** **Nedoporučujeme vůbec.**
 
 ### Mějte alespoň 2 různé dodavatele

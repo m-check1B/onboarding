@@ -22,7 +22,7 @@ Always-current troubleshooting and usage guides for **Agent Jack** — written f
 | Provider, model and fallback | [models.md](models.md) | Choose which provider and model a Bot uses, set a fallback, and pick its thinking level. |
 | Routines | [routines.md](routines.md) | Have a Bot do the same job on a schedule, or when a Slack message, Linear issue or webhook arrives. |
 | Settings | [settings.md](settings.md) | Your account photo, appearance, timezone, hidden Bots, the shared computer, your seat, and feedback. |
-| Share a Bot as a template | [share-template.md](share-template.md) | Publish a safe, public summary of a Bot as a link, update it, or revoke it. |
+| Share a Bot as a template | [share-template.md](share-template.md) | Publish a Bot's full setup as a public link, check what it reveals, update it, or revoke it. |
 | Signing in and staying signed in | [sign-in.md](sign-in.md) | How to sign in to Jack, why you are sometimes asked again, and what the desktop app does after sleep. |
 | Talking to a Bot | [talk.md](talk.md) | Start your first Talk, give a Bot your files, update its profile from a handout, and understand failed or repeated messages. |
 | Teach a task | [teach.md](teach.md) | Show Jack a task once on the guest computer, review the steps, and save them as a draft skill. |

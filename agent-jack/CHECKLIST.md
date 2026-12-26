@@ -10,6 +10,7 @@
 - **Current live server & desktop release:** `https://agentjack.si2infra.com/health/ready` (`product_version`, `min_client_version`)
 - **Latest desktop installers (macOS signed & notarized, Windows, Linux AppImage / `.deb`):** `https://agentjack.si2infra.com/downloads` (signed in)
 - **Recommended AI providers & plan sizing:** [AI-PROVIDERS.md](AI-PROVIDERS.md)
+- **Effective local open-weight models (Ollama / LM Studio / MLX / `llama.cpp`, every tier out of the box):** [LOCAL-MODELS.md](LOCAL-MODELS.md)
 - **Latest compatible Tentacles release:** bundled inside Agent Jack Desktop and resolved automatically from `https://github.com/m-check1B/t3-code-tentacles` tags (compatibility floors live in `stack-lock/stack.lock.json` and `stack-lock/versions.env` next to the doctor)
 
 On Apple silicon macOS, Windows, and Linux, Agent Jack Desktop ships bundled Tentacles and the stock T3 runtime out of the box (and automatically reuses an already-running external `T3 Code (Beta).app` without conflict). For developers who want the standalone CLI/T3 workbench — or on Intel Macs — the **Agent Jack doctor** ([AGENTS.md](AGENTS.md) step 1) installs and verifies the full stack in one run and never downgrades anything already current or newer.
