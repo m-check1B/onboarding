@@ -5,14 +5,22 @@
 **Settings › Computers & labs** shows where your agents run. Agents run on labs. Labs live on your Macs (**Local**) or on Jack's server (**Server**). **Jack's Computer** is separate: a sandbox Jack uses as a tool.
 
 ## What is pairing, and what gets paired?
-Pairing lets agents run on the labs installed on a Mac, such as Codex CLI, Claude Code CLI or Grok CLI. Only a Mac is paired.
+Pairing lets agents run on the labs installed on a Mac or a headless Linux server, such as Codex CLI, Claude Code CLI or Grok CLI.
 
 - **This Mac** is the Mac you are using. Pair it from the desktop app on it: **Pair this Mac so agents can use its labs**. macOS asks you to approve once. Your files and logins stay on the Mac.
-- **Other computers** are your other paired Macs. Each one is paired from the desktop app on that Mac.
+- **Other computers** are your other paired Macs, paired from the desktop app on each Mac.
+- **Headless Linux / Server** machines pair via CLI from **Settings › Computers & labs**.
 - **Server labs** run on Jack's server. There is nothing to pair.
 - **Jack's Computer** is a cloud sandbox Jack uses as a tool. It is not a lab and is never paired. You can only open it.
 
-In the web app the list is read only. Open the Agent Jack desktop app on the Mac you want to pair.
+In the web app Macs are read only; only headless servers are paired and managed from the web app.
+
+## How do I pair a headless Linux or server machine?
+A Linux server or VM without a screen does not need the desktop app.
+
+- In **Settings › Computers & labs**, select **Pair a headless Linux / Server machine (CLI)**, name it, confirm it is yours, and run the shown commands on that server.
+- The pairing code works once and expires after ten minutes. Keep the final pairing command running.
+- Approve, stop, remove, or assign a Bot to the server from the same page. Signing out of Jack ends your approval.
 
 ## What do the This Mac states mean?
 _Matching UI messages:_ `An earlier pairing of this Mac is still open. Remove it under Other computers, then pair again.`; `Jack's server does not list this Mac as paired.`; `Your computers could not be loaded.`

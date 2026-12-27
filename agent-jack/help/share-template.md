@@ -15,17 +15,17 @@ Everything in the **Public template preview** is public to anyone with the link:
 
 - Bot name, domain, kind, and avatar style and prompt.
 - The full instructions and preferences.
-- Skill names, their full text, and every file bundled with them.
-- Routine titles, schedules and full prompts.
-- Identity and personality, including voice and autonomy level.
+- Skill names, full text, bundled files, fixed version, and Git path and commit.
+- Routine titles, schedules, prompts, and pre/post-run checks.
+- Identity, personality, voice and autonomy level.
 - Proactive Mode settings and standing instructions.
 - Model, engine, fallback, failover and context settings.
-- Browser preference, mention handles, and the plugins, MCP presets and capabilities the Bot asks for.
-- The link's version and dates.
+- Browser preference, mention handles, and requested plugins, MCP presets and capabilities.
+- Link version and dates.
 
-These stay private: memory, connected accounts and connectors, credentials and tokens, computer access, conversation history and host permissions. Jack replaces keys and tokens it recognizes with a redaction mark, but it cannot recognize every secret or private detail. Check the text yourself.
+These stay private: memory, connected accounts, credentials, computer access, conversation history and host permissions. Jack redacts keys and tokens it recognizes, but cannot catch every private detail. Check the text yourself.
 
-Updating creates a new version at the same link. Revoking disables it immediately.
+Updating publishes a new version at the same link. Revoking disables it at once.
 
 ## How do I update or revoke a link?
 Open **Share actions**:
@@ -38,12 +38,12 @@ _Matching UI messages:_ `This shared template changed since you viewed it. Revie
 
 An import makes a new Bot in your workspace. For safety it starts restricted, and Jack lists what it held back:
 
-- **Skills are quarantined.** No Bot can use them until you select **Review skills in Canvas**, read each one and approve it. No imported skill is pinned.
-- **Tools stay off.** Browser, plugins and connectors are listed, not turned on. Turn on what you need in the Bot's settings.
-- **Autonomy starts at Level 2 (Ask First / Draft) at most.** Raise it in the Bot's settings after your review.
-- **Routines start paused.**
+- **Skills are quarantined.** No Bot can use them until you select **Review skills in Canvas** and approve each one. Imported skills are never pinned.
+- **Tools stay off.** Browser, plugins and connectors are listed, not enabled. Turn on what you need in Bot settings.
+- **Autonomy starts at Level 2 (Ask First / Draft) at most.** Raise it in Bot settings after review.
+- **Routines start paused.** Skill plans and checks travel with them; fill in any redacted secret before enabling. Unrunnable routines are skipped with a notice.
 
-If the owner updates the link while you look at it, the import stops. Select **Reload the latest version**, review it, then import again. Jack also refuses a Bot file that was changed after export: ask for a new export.
+If the owner updates the link while you view it, import stops — select **Reload the latest version** and review again. Jack also refuses any Bot file changed after export.
 
 ## Sharing errors
 _Matching UI messages:_ `Sign in again to manage this link.`; `This Bot or shared link is no longer available.`; `The link changed in another window. Refresh and try again.`; `Review the template again before sharing.`; `Template sharing is unavailable.`; `This Bot does not have a persisted seat yet.`; `The link is ready, but the browser could not copy it.`; `The Bot could not be saved before sharing.`
