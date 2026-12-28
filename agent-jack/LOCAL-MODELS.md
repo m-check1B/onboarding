@@ -160,7 +160,7 @@ Notice the two performance safeguards included above:
    ```
    You should see `ollama/qwen3-coder:30b` (or your configured provider/model ID).
 2. In **Agent Jack**, make sure your computer is paired (**Settings → Computers & labs → Connect this computer**), then click **Refresh** so Agent Jack picks up the updated `Local · OpenCode` model list.
-3. In any Bot Talk, type **`/model`** (or open Bot → gear → **Engine**) and pick **`Local · OpenCode`** → your local model.
+3. In any Bot Talk, type **`/model`** (or open **Bot → Details → Choose lab & model**) and pick **`Local · OpenCode`** → your local model.
 4. Send a quick test (`Reply only with OK`) and confirm the footer reads **`Ran on Local · OpenCode · …`**.
 
 ---

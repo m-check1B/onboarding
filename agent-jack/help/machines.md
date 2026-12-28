@@ -46,6 +46,25 @@ The agent is set to a Local lab on a Mac that Jack can't reach right now. The Ta
 
 Switching starts a new session on that lab. The Talk keeps its messages. Jack never switches labs on its own.
 
+## T3 or Jack Pilot needs attention on this computer
+_Matching UI messages:_ `T3 is not answering`; `Mac Keychain locked — unlock screen`; `Accessibility is not allowed`; `Screen Recording is not allowed`; `The Esc×2 brake is not armed`; `Jack Pilot stopped working`; `Jack Pilot keeps crashing`
+
+In the desktop app, **Settings › Computers & labs** checks two helpers on this computer. Each shows **Healthy**, **Needs attention** or **Degraded**, a chip for each part, and a line that says what is wrong. Buttons appear when they can help.
+
+**T3 Engine Care** looks after T3, which runs your Local labs. A lab's chip shows its number of models when it is ready, or the reason it is not, such as **Not signed in** or **Not warmed up**.
+
+- Jack warms up labs after a T3 restart. If a T3 update breaks labs that worked before, Jack can put the last working T3 back. The state then reads **Rolled back**.
+- **Repair** fixes what Jack can fix. When one step is enough, the button reads **Warm up** or **Restart T3** instead.
+- **Rollback T3** returns to the last working T3. **Clear quarantine** lets you use a blocked T3 version again.
+- **Mac Keychain locked — unlock screen**: unlock the Mac. The lab is still signed in.
+
+**Jack Pilot (Skydive Edge)** lets Jack see and control this computer. Its chips cover the helper, the frame core and, on a Mac, **Accessibility** and **Screen Recording**.
+
+- If the helper stops, Jack restarts it by itself. After 3 restarts in 10 minutes it stops trying. Select **Restart Jack Pilot**.
+- **Not allowed** on a permission chip: select **Open macOS Permissions** and allow Agent Jack. If both are missing, each has its own button. Accessibility lets Jack click and type. Screen Recording lets Jack see the screen, and macOS may ask you to reopen the app.
+- **The Esc×2 brake is not armed**: pressing Esc twice stops Jack, and Jack does not drive the computer without it. Allow **Accessibility** if it is missing, then select **Restart Jack Pilot**.
+- If a part is **Missing**, or a restart does not help, install Agent Jack again.
+
 ## How do I connect my own account or key to a lab?
 _Matching UI messages:_ `Only an owner or admin of this business can change lab logins.`; `That was not accepted. Check it and try again.`; `This login changed elsewhere. Refresh and try again.`; `That file is larger than 64 KB.`; `That is not a credentials file.`; `A key has no spaces or line breaks. Paste it again.`; `Unavailable right now. Try again in a moment.`
 
