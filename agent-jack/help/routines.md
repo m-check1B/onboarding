@@ -39,17 +39,19 @@ When you add a webhook trigger, Jack shows the URL and the `X-AgentJack-Webhook-
 Slack and Linear triggers need the provider's signing secret, in **Provider signing secret · stored encrypted**. It is never shown again either.
 
 ## Do routines run when my laptop is closed?
-Routines are triggered on schedule by the Agent Jack server, even when your desktop app is closed. Whether the Bot can actually answer depends on its engine:
+The Agent Jack server starts routines on schedule. Whether the Bot can answer depends on its engine:
 
-- **Server engine:** the routine runs on schedule even when your laptop lid is closed or your computer is off.
-- **Local engine:** the routine does not run, even when your computer is on and even if the Bot has a Server fallback. A Local engine can do anything on your computer, and nobody is there to watch a routine. The same goes for **Run now** and for triggers.
+- **Server engine:** the routine runs even when your computer is off.
+- **Local engine:** a scheduled routine and **Run now** run on your paired computer while it is awake, online and Agent Jack is open there. If it is offline, that run is skipped, even if the Bot has a Server fallback, and the schedule tries again by itself.
 
-For morning briefings or end-of-day routines, give the Bot a **Server** engine in **Bot settings**. To use your computer, send the work from Talk yourself.
+A Local engine can do anything on your computer, so a routine with outside text never runs there: one started by a Slack, Linear or webhook trigger, one with **Check first**, or one that another Bot set up or started. It does not move to a Server fallback either. For those, give the Bot a **Server** engine in **Bot settings**.
+
+For briefings that must arrive with the laptop closed, use a **Server** engine, or pair an always-on computer such as a Mac mini.
 
 ## Routine errors
 _Matching UI messages:_ `A routine cannot run on your computer`; `Couldn't pause`; `Couldn't turn on`; `Name, instructions and one trigger are required.`; `Routine could not be created.`; `Routine could not be saved.`; `Test run could not reach the routine host.`; `Routine is paused`; `routine fire is already in progress`; `prior routine outcome is uncertain; review before using a new request`; `Routines unavailable. No fake schedule.`; `Group Talk routines are unavailable.`; `Routine state could not be saved.`; `Trigger could not be added.`; `Routine could not be deleted.`
 
-- **A routine cannot run on your computer**: the Bot uses a Local engine. Give it a Server engine in **Bot settings**, or send the work from Talk yourself.
+- **A routine cannot run on your computer**: the Bot uses a Local engine, and a trigger, outside text or another Bot is behind this run. Give it a Server engine in **Bot settings**, or send the work from Talk yourself.
 - **Name, instructions and one trigger are required**: fill all three.
 - **Could not be created or saved**: try again. Check the schedule form above.
 - **Routine is paused**: the schedule and triggers are off. Turn the routine's switch on, or use **Run now** for a single run.

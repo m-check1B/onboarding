@@ -19,7 +19,7 @@ Paired **Local** labs run directly on your Mac or PC, so they only work while th
 
 If a Bot is pinned to a Local engine with **no fallback**, replies from iOS or the web fail with **Configured Local computer is unavailable** whenever your computer is closed or offline.
 
-Routines never run on a Local engine, even when your computer is on. A Bot that runs routines needs a **Server** engine.
+A scheduled routine runs on a Local engine only while your computer is on. A Bot whose routines must always run, or start from a trigger, needs a **Server** engine.
 
 To keep Bots working while you are away from your desk, add your own OpenRouter key in **Settings › Engine** and set a **Server fallback** in the Bot's settings (or leave automatic routing on).
 

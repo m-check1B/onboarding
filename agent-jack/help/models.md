@@ -10,14 +10,18 @@ In **Settings › Engine**, the **Auto-select best lab & tools** toggle turns au
 Neither mode silently answers on an unauthorized engine. If nothing allowed is ready, the reply says so with **Open Bot settings**.
 
 ## How do I change a Bot's model?
-Open the Bot's settings (the gear in its Talk) and describe what you prefer in **Preferences** (words rather than dropdowns). Changing the route saves as soon as you leave the field.
+Open the Bot's settings (the gear in its Talk). Under **How I work**, select **Choose lab & model** and pick the lab and model. It is the same picker that `/model` opens in Talk.
+
+Below it, **Routing Preferences** takes what you prefer in words, for example "prefer Codex, cheap". It saves as soon as you leave the field.
 
 If this seat does not have route control, the operator sets each Bot's route and it cannot be changed. Settings then shows the read-only route line, for example **Default engine**.
 
-## Consent: when is the fallback used?
-A fallback is used only when the primary cannot start: it is not ready, the engine could not start, the route was refused before execution, or the Local computer is offline. Setting a Server fallback on a Local-pinned Bot is especially important for mobile and web use, so the Bot still answers when your laptop is closed or offline. Routines need a Server engine as the Bot's own engine: they never run on Local. A timeout or an exit after the process started is not retried, because tools may already have run. Sign-in, policy, and consent failures are not retried. The next message starts on the primary again, unless you select **Retry on {model}**.
+Live voice does not use the Bot's model. It uses the workspace voice lab: **Gemini Vertex** (default), **OpenAI Live** or **xAI (Grok)**. **Dictate** works with any Bot.
 
-Live voice works with Grok Bots for now; **Dictate** works with any Bot.
+## Consent: when is the fallback used?
+A fallback is used only when the primary cannot start: it is not ready, the engine could not start, the route was refused before execution, or the Local computer is offline. Setting a Server fallback on a Local-pinned Bot is especially important for mobile and web use, so the Bot still answers when your laptop is closed or offline. A timeout or an exit after the process started is not retried, because tools may already have run. Sign-in, policy, and consent failures are not retried. The next message starts on the primary again, unless you select **Retry on {model}**.
+
+Routines follow their own rule: your scheduled routines and **Run now** run on a paired Local engine while that computer is awake and online; runs started by outside triggers need a Server engine. See Routines.
 
 ## What does Thinking change?
 **Thinking** sets how much the model reasons before it answers. The choices depend on the model, usually **off**, **low**, **medium** and **high**. New Bots use the Default engine, where Thinking starts at **low**. When you choose a model, Thinking switches to that model's own default.

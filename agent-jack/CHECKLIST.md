@@ -101,7 +101,7 @@ Every item below must pass before declaring a Mac **100% Edge-ready**.
 | [ ] | 27 | **`/model` shows Local labs** | Typing `/model` in Talk lists **Local** labs alphabetically (starting with **Antigravity**) alongside allowed **Server** models |
 | [ ] | 28 | **Real Local turn & `/new` recovery** | Pick a `Local · …` lab/model via `/model` (or Bot → gear → **Engine**), send one message, and verify the footer under the reply reads **Ran on Local · …** (`AJ-LOCAL-00`); `/new` cleanly starts a fresh session without losing chat history or memory |
 | [ ] | 29 | **Computer, screenshot, app & audio smoke check** | Ask your Local Bot (or IDE) to capture a test screenshot, inspect an open app window, and test mic/voice input in Agent Jack — zero macOS permission errors |
-| [ ] | 30 | **Optional: External MCP (`seat_memory`), custom HTTPS MCP & Google Drive** | External MCP clients (Antigravity, Claude Code, Codex, Cursor, OpenCode) connect to `https://agentjack.si2infra.com/mcp` via a **Seat memory** credential in **Settings → Agent clients**; custom HTTPS MCP servers work in Settings; **Google Drive** (`drive.file` scope) is available under Plugins |
+| [ ] | 30 | **Optional: External MCP (`seat_memory`), custom HTTPS MCP & Google Drive** | External MCP clients (Antigravity, Claude Code, Codex, Cursor, OpenCode) connect to `https://agentjack.si2infra.com/mcp` via a **Seat memory** credential in **Settings → Memory → Agents that can reach this Jack**; custom HTTPS MCP servers work in Settings; **Google Drive** (`drive.file` scope) is available under Plugins |
 
 ---
 

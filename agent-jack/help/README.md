@@ -24,6 +24,7 @@ Always-current troubleshooting and usage guides for **Agent Jack** — written f
 | Settings | [settings.md](settings.md) | Your account photo, appearance, timezone, hidden Bots, the shared computer, your seat, and feedback. |
 | Share a Bot as a template | [share-template.md](share-template.md) | Publish a Bot's full setup as a public link, check what it reveals, update it, or revoke it. |
 | Signing in and staying signed in | [sign-in.md](sign-in.md) | How to sign in to Jack, why you are sometimes asked again, and what the desktop app does after sleep. |
+| How Memory & Systems Work in Agent Jack | [systems.md](systems.md) | A one-page cheat sheet. Where Jack keeps notes, company knowledge, tasks, code and files, and what each system is called. |
 | Talking to a Bot | [talk.md](talk.md) | Start your first Talk, give a Bot your files, update its profile from a handout, and understand failed or repeated messages. |
 | Teach a task | [teach.md](teach.md) | Show Jack a task once on the guest computer, review the steps, and save them as a draft skill. |
 | Teams | [teams.md](teams.md) | Organize Bots by Team in the sidebar, switch views, use subteams, and understand how Team walls isolate Talks, tools, and memory. |

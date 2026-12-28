@@ -43,10 +43,16 @@ Type `/` to browse commands. **Tab** completes without running, **Enter** runs a
 - `/stop` — Interrupt the running turn (and active members in a Group Talk).
 - `/retry` — Re-run the last user message in this session.
 - `/model` (`/lab`) — Open the lab/model/effort/speed selector, or run `/model <name> [effort] [--speed standard|fast]`.
+- `/context` (`/ctx`) — Open the context settings, or set the limit: `/context auto|200k|1m|small|balanced|deep`.
+- `/compact [focus]` — Condense this conversation into a handoff summary. Beta: first turn on **Context Compaction** under **Beta features**.
+- `/pause [reason]`, `/resume` — Pause this Bot so new work waits, then run what waited.
+
+## Slash commands for skills, panels and settings
 - `/status` — Show Bot status, route, skills, and approvals in Cards.
 - `/skills` — Browse Bot and Library skills.
 - `/skill new` / `/skill edit <slug>` — Create or edit a skill in Canvas (use `/skill:<slug>` on name conflicts).
 - `/computer` (`/sandbox`) — Open Jack's Computer card.
 - `/routines`, `/canvas` — Open routines or Canvas.
-- `/settings [tab]` — Open Settings (`general`, `engine`, `computer`, `keys`, `memory`, `voice`, `team`, `seat`, `updates`, `feedback`).
-- `/help [question]` (`/commands`) — Show commands and Help. Group Talks support `/help`, `/settings`, `/stop`.
+- `/vault` — Open Keychain to save a password or secret. Never type the secret after the command.
+- `/settings [tab]` — Open Settings (`general`, `engine`, `computer`, `keys`, `vault`, `memory`, `voice`, `seat`, `company`, `updates`, `feedback`).
+- `/help [question]` (`/commands`) — Show commands and Help. Group Talks support `/help`, `/settings`, `/stop`, `/vault`.

@@ -33,7 +33,11 @@ All your Bots share one computer, including its files, browser sessions and logi
 **Computers & labs** shows this Mac, your other computers, Server labs and Jack's Computer. See Computers & labs.
 
 ## What is the Default engine?
-**Settings › Engine › Default engine** offers a single **Auto-select best lab & tools** switch. When enabled, Agent Jack classifies each job once (`gemini-decision-1` with local deterministic fallback) to pick the best allowed lab, model, skills, and connectors within your workspace ceilings. Bots can still be customized in words via **Preferences**.
+**Settings › Engine › Default engine** has two modes.
+
+**Auto-select best lab & tools** on: Agent Jack classifies each job once (`gemini-decision-1` with local deterministic fallback) to pick the best allowed lab, model, skills, and connectors within your workspace ceilings. Bots can still be customized in words via **Preferences**.
+
+Auto-select off: choose the lab, model and thinking level under **Default lab, model & thinking**, then select **Save default**. One ready lab is enough. Automatic fallback needs a second ready lab: connect one, then save again.
 
 **Not ready** lists every lab that cannot run now, with the reason and any one-click fix (such as adding an OpenRouter key), then select **Refresh**.
 

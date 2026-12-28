@@ -11,6 +11,9 @@ While it runs, the tooltip says **Connecting live voice**, **Live voice is liste
 
 Each spoken turn is saved in the Talk as text, your words and the reply.
 
+## Which voice lab does Live voice use?
+Live voice does not depend on the Bot's model. It uses the workspace voice lab chosen in **Settings › Voice**: **Gemini Vertex** (default), **OpenAI Live** or **xAI (Grok)**.
+
 ## Consent: when is the microphone on?
 The microphone is on only while a voice session runs, after you select the mic button. Your browser asks for microphone access the first time.
 

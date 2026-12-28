@@ -4,6 +4,8 @@
 
 **Settings › Keys** holds the provider keys this Jack instance uses, such as the xAI key for Grok voice. Only the operator sees this tab.
 
+To run Bots on your own OpenRouter key, add it in **Settings › Engine**.
+
 ## How do I add an API key?
 1. Pick a provider in **Settings › Keys** (listed alphabetically: Anthropic, Google (AI Studio), OpenAI, OpenCode, OpenRouter, xAI) and select **Get key** if you need to create one.
 2. Paste the key directly into **Paste API key for** and select **Save key** (provider is auto-detected when possible).

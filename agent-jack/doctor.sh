@@ -9,7 +9,7 @@
 set -u
 umask 022
 
-DOCTOR_VERSION=2026.12.14.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
+DOCTOR_VERSION=2026.12.27.1       # bump with every change: a pasted script cannot know its commit (B3 P3-15)
 JACK_HOST=agentjack.si2infra.com  # the one place the Agent Jack host is named
 DOCTOR_BASE=https://raw.githubusercontent.com/m-check1B/onboarding/main/agent-jack   # the doctor, the lock and the pins copy
 JACK_BUNDLE_ID=com.verduona.agentjack
@@ -66,7 +66,8 @@ AJ-CODEX-01|Codex CLI could not be installed.|Run the doctor again; if this line
 AJ-CODEX-02|An older Codex CLI elsewhere on this Mac comes first (the line says which version).|Remove or update that older copy, then run the doctor again.|Jinde na Macu je starší Codex CLI a má přednost (řádek uvádí verzi).|Starší kopii odstraňte nebo aktualizujte a spusťte doctor znovu.
 AJ-CLAUDE-01|Claude Code CLI could not be installed.|Run the doctor again; if this line comes back, reply to our welcome e-mail with this report.|Claude Code CLI se nepodařilo nainstalovat.|Spusťte doctor znovu; když se tento řádek vrátí, pošlete tento report v odpovědi na uvítací e-mail.
 AJ-CLAUDE-02|An older Claude Code elsewhere on this Mac comes first (the line says which version).|Run: claude update, then run the doctor again.|Jinde na Macu je starší Claude Code a má přednost (řádek uvádí verzi).|Spusťte: claude update a pak znovu doctor.
-AJ-CODEX-03|Neither Codex nor Claude Code is signed in, so no Bot can work on this Mac yet.|Sign in yourself in Terminal: codex login (ChatGPT plan) or claude auth login (Claude plan).|Nejste přihlášeni ani do Codexu, ani do Claude Code, takže na tomto Macu zatím žádný Bot pracovat nemůže.|Přihlaste se sami v Terminálu: codex login (předplatné ChatGPT) nebo claude auth login (předplatné Claude).
+AJ-CODEX-03|No Local lab (Antigravity, Claude Code, Codex or OpenCode) is signed in or ready, so no Bot can work on this Mac yet.|Sign in to one of them yourself: open Antigravity (Google plan), or in Terminal run claude auth login (Claude plan) or codex login (ChatGPT plan), or set up a local model in OpenCode.|Žádný Local lab (Antigravity, Claude Code, Codex ani OpenCode) není přihlášený ani připravený, takže na tomto Macu zatím žádný Bot pracovat nemůže.|Přihlaste se sami do jednoho z nich: otevřete Antigravity (předplatné Google), nebo v Terminálu spusťte claude auth login (předplatné Claude) či codex login (předplatné ChatGPT), nebo nastavte lokální model v OpenCode.
+AJ-SIGN-01|A Local lab is installed (the line names it), but the doctor could not confirm that it is ready to use.|Open that lab and sign in yourself (OpenCode: check that opencode models lists a model), wait until T3 Code (Beta) → Settings → Providers shows it ready, then run the doctor again.|Local lab je nainstalovaný (řádek ho jmenuje), ale doctor nemohl ověřit, že je připravený k použití.|Otevřete ho a přihlaste se sami (OpenCode: ověřte, že opencode models vypíše model), počkejte, až ho T3 Code (Beta) → Nastavení → Providers ukáže jako připravený, a spusťte doctor znovu.
 AJ-CODEX-04|Codex is not signed in (Claude Code is, which is enough).|Optional: run codex login in Terminal and sign in yourself.|Codex není přihlášený (Claude Code ano, a to stačí).|Volitelně: v Terminálu spusťte codex login a přihlaste se sami.
 AJ-CLAUDE-04|Claude Code is not signed in (Codex is, which is enough).|Optional: run claude auth login in Terminal and sign in yourself.|Claude Code není přihlášený (Codex ano, a to stačí).|Volitelně: v Terminálu spusťte claude auth login a přihlaste se sami.
 AJ-ENV-01|An ANTHROPIC_* variable replaces your Claude sign-in (the line says where it is set: a shell file, or (env) for this window only; never the value).|For a file: put a # in front of that line in that file yourself. For (env): open a new Terminal window from the Dock, not from the app that set it. Then run the doctor again.|Proměnná ANTHROPIC_* nahrazuje vaše přihlášení do Claude (řádek uvádí, kde je nastavená: soubor shellu, nebo (env) jen pro toto okno; nikdy hodnotu).|U souboru: dejte sami před ten řádek znak #. U (env): otevřete nové okno Terminálu z Docku, ne z aplikace, která ji nastavila. Pak spusťte doctor znovu.
@@ -654,10 +655,35 @@ else skip "$bad" local-talk; fi
 step sign-in
 CS=0; command -v claude >/dev/null 2>&1 && claude auth status >/dev/null 2>&1 && CS=1
 XS=0; command -v codex >/dev/null 2>&1 && codex login status >/dev/null 2>&1 && XS=1
-if [ $CS = 1 ] && [ $XS = 1 ]; then rec PASS AJ-SIGN-00 sign-in "codex, claude"
-elif [ $CS = 1 ]; then rec WARN AJ-CODEX-04 sign-in "claude only"
-elif [ $XS = 1 ]; then rec WARN AJ-CLAUDE-04 sign-in "codex only"
-else rec FAIL AJ-CODEX-03 sign-in "neither"; fi
+# KRA-12267: any ready Local lab is enough. Tentacles knows them all; only lab ids from this list are ever printed.
+AG=""; OC=0; MORE=""; FOUND=""   # AG: 1 ready, 0 signed out, "" unknown
+if [ -n "$TMPD" ] && command -v tentacles >/dev/null 2>&1; then
+  [ -s "$TJ" ] || tdoc >/dev/null
+  i=0
+  while [ $i -lt 64 ] && id="$(json_get "$TJ" "labs.$i.instanceId")"; do   # plutil's exit code ends the list
+    if [ "$(json_get "$TJ" "labs.$i.ready")" = true ]; then
+      case "$id" in claudeAgent*) CS=1 ;; codex*) XS=1 ;; antigravity*) AG=1 ;; opencode*) OC=1 ;;
+        cursor|deepseek|grok|hermes|kimi|pi) MORE="$MORE, $id" ;; *) MORE="$MORE, other lab" ;; esac
+    elif [ "$id" = antigravity ] && [ "$(json_get "$TJ" "labs.$i.signedIn")" = false ]; then AG="${AG:-0}"; fi
+    i=$((i+1))
+  done
+fi
+# without Tentacles' word: Antigravity has no sign-in check of its own, OpenCode lists the models it can use
+[ -z "$AG" ] && { command -v agy >/dev/null 2>&1 || [ -n "$(app_path Antigravity)" ]; } && FOUND=", antigravity"
+if [ $OC = 0 ] && command -v opencode >/dev/null 2>&1; then
+  if perl -e 'alarm 60; exec @ARGV' opencode models </dev/null 2>/dev/null | grep -E '^[^ /]+/[^ ]+' >/dev/null; then OC=1; else FOUND="$FOUND, opencode"; fi
+fi
+READY=""
+[ $XS = 1 ] && READY="$READY, codex"; [ $CS = 1 ] && READY="$READY, claude"
+[ "$AG" = 1 ] && READY="$READY, antigravity"; [ $OC = 1 ] && READY="$READY, opencode"
+READY="$READY$MORE"
+case "$READY" in
+  ", claude") rec WARN AJ-CODEX-04 sign-in "claude only" ;;
+  ", codex") rec WARN AJ-CLAUDE-04 sign-in "codex only" ;;
+  ?*) rec PASS AJ-SIGN-00 sign-in "${READY#, }" ;;
+  *) if [ -n "$FOUND" ]; then rec WARN AJ-SIGN-01 sign-in "${FOUND#, } installed, not confirmed ready"
+     else rec FAIL AJ-CODEX-03 sign-in "no lab ready"; fi ;;
+esac
 STRAY=""
 for v in ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; do
   if [ -z "${CLAUDECODE:-}" ] && [ -n "${!v:-}" ]; then STRAY="$STRAY $v(env)"; fi   # set or not; never the value
