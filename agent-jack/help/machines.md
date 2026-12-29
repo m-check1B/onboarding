@@ -47,16 +47,19 @@ The agent is set to a Local lab on a Mac that Jack can't reach right now. The Ta
 Switching starts a new session on that lab. The Talk keeps its messages. Jack never switches labs on its own.
 
 ## T3 or Jack Pilot needs attention on this computer
-_Matching UI messages:_ `T3 is not answering`; `Mac Keychain locked — unlock screen`; `Accessibility is not allowed`; `Screen Recording is not allowed`; `The Esc×2 brake is not armed`; `Jack Pilot stopped working`; `Jack Pilot keeps crashing`
+_Matching UI messages:_ `T3 is not answering`; `Mac Keychain locked — unlock screen`
 
-In the desktop app, **Settings › Computers & labs** checks two helpers on this computer. Each shows **Healthy**, **Needs attention** or **Degraded**, a chip for each part, and a line that says what is wrong. Buttons appear when they can help.
+In the desktop app, **Settings › Computers & labs** checks two helpers on this computer. Each shows **Healthy**, **Needs attention** or **Degraded**, a chip for each part, and a line that says what is wrong. Buttons appear when useful.
 
-**T3 Engine Care** looks after T3, which runs your Local labs. A lab's chip shows its number of models when it is ready, or the reason it is not, such as **Not signed in** or **Not warmed up**.
+**T3 Engine Care** looks after T3, which runs your Local labs. A lab's chip shows its number of models when ready, or the reason it is not, such as **Not signed in** or **Not warmed up**.
 
-- Jack warms up labs after a T3 restart. If a T3 update breaks labs that worked before, Jack can put the last working T3 back. The state then reads **Rolled back**.
-- **Repair** fixes what Jack can fix. When one step is enough, the button reads **Warm up** or **Restart T3** instead.
+- Jack warms up labs after a T3 restart. If a T3 update breaks working labs, Jack can put the last working T3 back. The state then reads **Rolled back**.
+- **Repair** fixes what Jack can fix. When one step is enough, it reads **Warm up** or **Restart T3**.
 - **Rollback T3** returns to the last working T3. **Clear quarantine** lets you use a blocked T3 version again.
 - **Mac Keychain locked — unlock screen**: unlock the Mac. The lab is still signed in.
+
+## Jack Pilot needs attention on this computer
+_Matching UI messages:_ `Accessibility is not allowed`; `Screen Recording is not allowed`; `The Esc×2 brake is not armed`; `Jack Pilot stopped working`; `Jack Pilot keeps crashing`
 
 **Jack Pilot (Skydive Edge)** lets Jack see and control this computer. Its chips cover the helper, the frame core and, on a Mac, **Accessibility** and **Screen Recording**.
 

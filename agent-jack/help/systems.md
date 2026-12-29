@@ -8,7 +8,7 @@ Each kind of information has one home and one name. Some systems need a plan, a 
 - **Chat History**: the current conversation. Jack compacts it when it gets long.
 - **Recent Context**: background Jack recalls by itself, where the operator has switched it on.
 - **Bot Memory**: one Bot's private notebook. See it in **Settings › Memory**.
-- **Company Brain**: company knowledge shared by all Bots and people, such as procedures, pricing, clients and architecture. A person confirms each new fact.
+- **Company Brain**: company knowledge shared by all Bots and people, such as procedures, pricing, clients and architecture. Bots at autonomy level 5 save and correct facts themselves, with backups. For other Bots, or after reading outside content, a person confirms. **Settings › Seat** can require that always.
 - **Business Ontology**: the governed graph of company entities, their links and KPI definitions. It is a beta feature and off by default.
 
 Company Brain is not **Local Lab (T3 Code)**. Company Brain stores knowledge. A Local Lab is a computer that runs work.
