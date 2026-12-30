@@ -6,12 +6,21 @@ Each kind of information has one home and one name. Some systems need a plan, a 
 
 ## Which memory does what?
 - **Chat History**: the current conversation. Jack compacts it when it gets long.
-- **Recent Context**: background Jack recalls by itself, where the operator has switched it on.
+- **Recent Context**: background Jack recalls by itself on a company's own server or your own computer, where the operator has switched it on. Never in the shared cloud.
 - **Bot Memory**: one Bot's private notebook. See it in **Settings › Memory**.
 - **Company Brain**: company knowledge shared by all Bots and people, such as procedures, pricing, clients and architecture. Bots at autonomy level 5 save and correct facts themselves, with backups. For other Bots, or after reading outside content, a person confirms. **Settings › Seat** can require that always.
 - **Business Ontology**: the governed graph of company entities, their links and KPI definitions. It is a beta feature and off by default.
 
 Company Brain is not **Local Lab (T3 Code)**. Company Brain stores knowledge. A Local Lab is a computer that runs work.
+
+## Where is each memory kept?
+It depends on where your Jack runs:
+
+- **Shared cloud (app.agentjack.dev)**: Bot Memory is kept apart for every Bot, person and company, and each company has its own Company Brain. A company can also connect its own memory server. Recent Context is always off here, because it works from an index of source code.
+- **Company Box (your company's own server)**: Bot Memory and Company Brain are stored on that server. Recent Context can index the company's own code there.
+- **Your own computer**: Recent Context can index your local code there.
+
+Chat History works everywhere.
 
 ## What is Business Ontology?
 **Business Ontology** (Czech: Firemní ontologie) holds structured company truth in two systems. **Ocelot Atlas** keeps entities, their relationships and allowed actions. **Auto Ontology** keeps business terms, KPI formulas and where the data comes from.

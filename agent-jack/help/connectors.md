@@ -2,13 +2,24 @@
 
 > Connect your accounts so Bots can read them inside Talk, and choose which account a request uses.
 
-Connectors let Bots use your accounts, such as Gmail, Google Calendar, Notion or ClickUp, inside Talk.
+Connectors let Bots use your accounts, such as Notion, Stripe or ClickUp, inside Talk.
 
 ## How do I connect Gmail or Google Calendar?
-1. Start the Gmail or Google Calendar OAuth connection from your workspace onboarding or connector link.
-2. Finish Google sign-in in the opened window, then return to Jack. You see **Gmail is connected.** or **Google Calendar is connected.**
+Jack's built-in Gmail, Calendar and Drive connectors are retired. Use Google Workspace in one of these ways:
 
-For Gmail on the hosted desk, **Add another account** connects a second mailbox. When you have more than one, pick it under **Gmail account** (**Choose an account**) on the Gmail card before a search runs.
+- Connect it in your own lab: Claude, Antigravity/Gemini, Codex or OpenCode.
+- Add Google's official Workspace MCP server.
+
+To bring e-mail into the Mailroom, forward it there from your mail service, Gmail included. Your administrator has to set this up first.
+
+## How do I disconnect an old Google sign-in?
+_Matching UI messages:_ `Google is not fully disconnected yet. Press Disconnect again.`; `Google could not be reached. Press Retry again.`
+
+Open **Settings › Keys**. If Jack still holds a sign-in from before, you see **Old Google sign-in**. Select **Disconnect** next to it, then confirm with **Disconnect and delete**.
+
+This permanently deletes, for your whole seat, every message Jack imported from Gmail into the Mailroom and the drafts that belong to them. It does so for Gmail, Calendar and Drive alike. E-mail you forwarded to the Mailroom and your original messages in Google stay.
+
+If Google has not confirmed the disconnect yet, the sign-in stays in the list. Jack no longer uses it. Select **Retry** to check again.
 
 ## How do I connect Notion, Stripe or another token connector?
 Some connectors use a token you create in that app. Select **Connect**, paste the token into **Paste token**, then select **Grant**.
@@ -40,9 +51,8 @@ ClickUp shows as **Connected**, **Needs auth** or **Unavailable** on its connect
 You can then send Jack text, files, photos and voice notes, and answer approvals, from Telegram. **Disconnect** stops delivery immediately.
 
 ## How do I connect WhatsApp?
-**Settings › WhatsApp** is experimental and off by default. If you do not see the tab, it is not enabled for your seat.
-
-Where it is enabled, open it in Agent Jack Desktop, select **Connect WhatsApp**, then scan the QR code on your phone under **Settings → Linked Devices → Link a Device**. The connection runs on your computer. Jack answers only in your own Note-to-Self chat, or in one personal Jack group you choose, and ignores all other chats.
+<!-- requires: whatsapp -->
+**Settings › WhatsApp** is experimental. Open it in Agent Jack Desktop, select **Connect WhatsApp**, then scan the QR code on your phone under **Settings → Linked Devices → Link a Device**. The connection runs on your computer. Jack answers only in your own Note-to-Self chat, or in one personal Jack group you choose, and ignores all other chats.
 
 ## How do I set up phone calls and SMS? (Beta)
 Turn on **Telephony & SMS** under **Beta features** in Settings to show **Settings › Telephony**. The tab also needs a seat with key or phone access.
