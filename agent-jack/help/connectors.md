@@ -60,11 +60,11 @@ Turn on **Telephony & SMS** under **Beta features** in Settings to show **Settin
 There you connect Odorik for voice and SMSbrána for SMS. Saved passwords are sealed in Jack Vault. **Record call audio** is off by default.
 
 ## The connection did not finish
-_Matching UI messages:_ `The connection didn't finish. Try Connect again.`; `Finish Google sign-in in the opened window, then click Connect again.`; `Gmail OAuth could not start. Try Connect again.`; `Gmail OAuth is not configured on this Mac Talk.`; `Adding another Gmail account is only available on hosted Talk`; `{name} self-service connection is not available yet.`; `Finish Google sign-in to add this Gmail account.`; `Another Gmail account could not be started.`; `Finish Google Calendar sign-in in the opened window, then click Connect again.`; `Finish X sign-in in the opened window, then click Connect again.`
+_Matching UI messages:_ `The connection didn't finish. Try Connect again.`; `{name} self-service connection is not available yet.`; `X OAuth could not start. Try Connect again.`; `X OAuth is not configured on this Mac Talk.`; `Finish X sign-in in the opened window, then click Connect again.`
 
 - **Didn't finish** or **could not start**: select **Connect** again and complete the provider window.
-- **Finish Google sign-in in the opened window**: the window is still open, maybe behind Jack.
-- **Not configured on this Mac Talk** or **only on hosted Talk**: use the hosted Jack desk.
+- **Finish X sign-in in the opened window**: the window is still open, maybe behind Jack.
+- **Not configured on this Mac Talk**: use the hosted Jack desk.
 - **Self-service connection is not available yet**: this connector cannot be connected by you yet.
 
 ## A connector card says missing or empty

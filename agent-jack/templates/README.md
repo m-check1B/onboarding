@@ -33,7 +33,7 @@ Each `.json` file is a valid `TemplateShareSnapshotV1` payload ready for `POST /
 ### Good to know after import
 - **Routes adapt automatically:** Templates carry no private machine IDs or API keys — Agent Jack assigns your seat's best available **Local** or **Server** route automatically on import.
 - **Routines start disabled (`enabled: false`):** Review any included routine schedule first, then turn it on if you want it to run automatically.
-- **Connectors & permissions stay opt-in:** Connect Gmail, Google Calendar, Google Drive, or external MCP apps in **Settings** only for the Bots you choose.
+- **Connectors & permissions stay opt-in:** Connect supported external MCP apps in **Settings** (or Google Workspace through your own lab / Google's official Workspace MCP server — built-in Gmail, Calendar, and Drive connectors are retired) only for the Bots you choose.
 
 ---
 
