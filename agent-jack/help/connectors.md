@@ -4,13 +4,13 @@
 
 Connectors let Bots use your accounts, such as Notion, Stripe or ClickUp, inside Talk.
 
-## How do I connect Gmail or Google Calendar?
-Jack's built-in Gmail, Calendar and Drive connectors are retired. Use Google Workspace in one of these ways:
+## How do I use Google Workspace (Gmail, Calendar and Drive)?
+Jack's built-in Gmail, Google Calendar and Google Drive connectors are retired. Use Google Workspace on your own account in one of these ways:
 
 - Connect it in your own lab: Claude, Antigravity/Gemini, Codex or OpenCode.
 - Add Google's official Workspace MCP server.
 
-To bring e-mail into the Mailroom, forward it there from your mail service, Gmail included. Your administrator has to set this up first.
+To bring e-mail into the Mailroom, forward it there from any mail service, Gmail included. There is no built-in IMAP connection: for an IMAP mailbox, use a service that fetches the messages and forwards them. Your administrator has to set this up first.
 
 ## How do I disconnect an old Google sign-in?
 _Matching UI messages:_ `Google is not fully disconnected yet. Press Disconnect again.`; `Google could not be reached. Press Retry again.`
